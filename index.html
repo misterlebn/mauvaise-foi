@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mauvaise foi</title>
+<meta name="claude:search" content="Jeu de plateforme piégé en français, jouable au clavier ou au tactile, dans l'esprit de Level Devil. 120 niveaux courts répartis en 12 étages, avec une mécanique par étage : sol qui tombe, pics, porte qui fuit, gravité, commandes inversées, ressorts, portails, clés, ombre, tapis roulants, blocs alternés. Deux pièces par niveau servent à acheter des tenues au vestiaire, une musique accompagne chaque étage et 30 succès sont à débloquer. Un petit ouvrier au casque jaune descend un immeuble dessiné en coupe, aux aplats de couleurs vives.">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--void:#f3c9a8;--mass:#7a2f1d;--acc:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2b0a10;color:#2b1712;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;border-radius:6px}
+button:focus-visible{outline:3px solid #ffc91f;outline-offset:2px}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="menu">
+<style>
+#hero{background:#ff8f5a;position:relative;overflow:hidden}
+#hero svg{display:block;width:100%;height:clamp(300px,46vw,480px)}
+#ttl{position:absolute;left:max(16px,calc(50% - 560px));top:clamp(20px,4vw,48px);width:min(56%,520px);color:#3a1020}
+#ttl h1{font-size:clamp(34px,7vw,52px)}
+#ttl p{margin:12px 0 18px;max-width:34ch;font-size:17px}
+#go{background:#3a1020;color:#fff;font-weight:600;padding:0 22px}
+#go:hover{background:#5a1a30}#ttl button{margin-bottom:6px}#ga{background:#fff;font-weight:600;padding:0 18px}#ga:hover{background:#ffe36e}#gs{background:#ffe36e;font-weight:600;padding:0 18px}#gs:hover{background:#fff}
+.rm button{position:relative}.rm i{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:3px}.rm b{width:7px;height:7px;border-radius:50%;background:#ffc91f;box-shadow:0 0 0 1.5px #3a1020}
+.fl{padding:16px max(16px,calc(50% - 560px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 24px;align-items:center;border-bottom:10px solid #3a1020}
+.fl h2{font-size:22px}.fl p{margin:4px 0 0}
+.rm{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.rm button{padding:0;min-height:56px;border-radius:3px 3px 0 0;font-weight:600;background:var(--mass);color:var(--void)}
+.rm button:not(:disabled):hover{transform:translateY(-3px)}
+.rm .ok{background:#fff;color:#2b1712;box-shadow:inset 0 -6px 0 #ffc91f}
+.rm .sk{background:#fff8;color:#2b1712}
+.rm button:disabled{opacity:.28;cursor:default}
+#foot{color:#ffe3d6;padding:20px max(16px,calc(50% - 560px)) 32px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+#foot button{text-decoration:underline;padding:0}
+@media(max-width:640px){.fl{grid-template-columns:minmax(0,1fr)}.rm button{min-height:46px}#ttl{width:calc(100% - 32px)}#hero{padding-top:240px}#hero svg{height:290px}}
+</style>
+<header id="hero">
+<svg viewBox="0 0 1200 480" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<rect width="1200" height="480" fill="#ff8f5a"/><circle cx="930" cy="250" r="190" fill="#ffb56b"/>
+<path d="M0 340h140v-70h90v110h120V230h80v170h170V300h110v180H0z" fill="#f47a4c"/>
+<path d="M690 480V120h330v360z" fill="#c9443a"/><path d="M1020 120l110 40v320h-110z" fill="#8f2536"/><path d="M670 120h370v-26H670z" fill="#3a1020"/>
+<g fill="#ffd9a0"><path d="M725 155h50v60h-50zM800 155h50v60h-50zM950 155h40v60h-40zM725 245h50v60h-50zM950 245h40v60h-40z"/></g><path d="M875 155h50v60h-50zM800 245h50v60h-50zM875 245h50v60h-50z" fill="#8f2536"/>
+<path d="M780 480V345h100v135z" fill="#3a1020"/><path d="M800 322h60v18h-60z" fill="#ffe36e"/>
+<path d="M0 446h1200v34H0z" fill="#3a1020"/>
+<g id="run"><path d="M955 452l-16-26 20-8M1010 420l24 14-10 20" fill="none" stroke="#3a1020" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(8 985 370)"><rect x="945" y="312" width="78" height="116" rx="4" fill="#ffe36e" stroke="#3a1020" stroke-width="7"/><path d="M957 324h54v40h-54z" fill="#fff"/><circle cx="974" cy="346" r="6" fill="#3a1020"/><circle cx="998" cy="346" r="6" fill="#3a1020"/><circle cx="1009" cy="385" r="5" fill="#3a1020"/><path d="M970 384q12 10 24 0" stroke="#3a1020" stroke-width="5" fill="none"/></g></g>
+<g transform="translate(640 372)"><path d="M18 76l-10-22M44 76l10-20" stroke="#3a1020" stroke-width="10" stroke-linecap="round"/><rect x="4" y="8" width="54" height="56" rx="10" fill="#3a1020"/><circle cx="34" cy="32" r="8" fill="#fff"/><circle cx="51" cy="32" r="7" fill="#fff"/><circle cx="37" cy="32" r="3.5"/><circle cx="54" cy="32" r="3"/><path d="M-4 14Q2-18 32-18T64 14z" fill="#ffc91f" stroke="#3a1020" stroke-width="6" stroke-linejoin="round"/><path d="M26-16h12v26H26z" fill="#ffe36e"/></g>
+</svg>
+<div id="ttl"><h1>Mauvaise foi</h1><p>Un immeuble de 120 salles. Une porte dans chacune. Aucune n'est honnête.</p><button id="go">Descendre</button> <button id="gs">Vestiaire</button> <button id="ga">Succès</button></div>
+</header>
+<div id="floors"></div>
+<div id="foot"><span id="stat"></span><button id="rst">Effacer ma progression</button></div>
+</main>
+
+<div id="toast" role="status">
+<style>
+#toast{position:fixed;z-index:9;left:50%;top:10px;width:min(440px,calc(100% - 24px));display:flex;gap:12px;align-items:center;padding:10px 16px 10px 12px;background:#ffc91f;color:#3a1020;border:4px solid #3a1020;border-radius:10px;transform:translate(-50%,-140%);visibility:hidden;transition:transform .28s,visibility 0s .28s;pointer-events:none}
+#toast.in{transform:translate(-50%,0);visibility:visible;transition:transform .28s}
+#toast strong,#toast span{display:block;line-height:1.3}#toast strong{font-size:17px}#toast span{font-size:14px}
+#toast svg,#wall svg{flex:none;width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="ti"></div><div><strong id="ta"></strong><span id="tb"></span></div></div>
+
+<section id="succ" hidden>
+<style>
+#succ{min-height:100%;background:#0f5c63;color:#fff;padding:20px max(16px,calc(50% - 560px)) 48px}
+#succ header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+#succ h2{font-size:clamp(32px,6vw,48px)}#ap{font-size:17px;margin:10px 0}
+#ax{background:#fff;color:#0f3a40;font-weight:600}
+.pg{height:8px;border-radius:4px;background:#0a4147;overflow:hidden;margin-top:6px}.pg i{display:block;height:100%;background:#ffc91f}
+#wall{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
+#wall li{display:flex;gap:14px;align-items:center;background:#0c4d54;padding:12px 14px;border-radius:8px}
+#wall li>div{flex:1}#wall h3{margin:0;font-size:17px;line-height:1.25}#wall p{margin:2px 0 0;font-size:15px;line-height:1.35}
+#wall li>span{flex:none;text-align:right;font-size:14px;font-weight:600}#wall b{display:block}#wall b::after{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:#ffc91f;margin-left:4px;box-shadow:0 0 0 1.5px #3a1020}
+#wall .ok{background:#ffc91f;color:#3a1020}#wall .ok b::after{background:#fff}
+</style>
+<header><h2>Succès</h2><button id="ax">Retour aux étages</button></header>
+<p id="ap"></p><div class="pg"><i id="ab"></i></div>
+<ul id="wall"></ul>
+</section>
+
+<section id="shop" hidden>
+<style>
+#shop{min-height:100%;background:#f6dc6b;color:#3a1020;padding:20px max(16px,calc(50% - 560px)) 48px}
+#shop header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+#shop h2{font-size:clamp(32px,6vw,48px)}#sp{font-size:17px;margin:10px 0 22px;max-width:62ch}
+#sb,#rack button{background:#3a1020;color:#fff;font-weight:600}
+#rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:28px 14px}
+#rack div{text-align:center;border-bottom:10px solid #3a1020}#rack canvas{width:120px;height:120px;display:block;margin:auto}
+#rack h3{font-size:16px;margin:4px 0 8px}#rack button{width:100%;border-radius:6px 6px 0 0}
+#rack .on{background:#e8385d}#rack .buy{background:#fff;color:#3a1020}#rack .no{background:#dcc04e;color:#3a1020}
+</style>
+<header><h2>Vestiaire</h2><button id="sb">Retour aux étages</button></header>
+<p id="sp" role="status"></p>
+<div id="rack"></div>
+</section>
+
+<section id="play" hidden>
+<style>
+#play{height:100%;display:flex;flex-direction:column;background:var(--mass);color:var(--void);touch-action:none;user-select:none;-webkit-user-select:none}
+#bar{display:flex;align-items:center;gap:4px 10px;padding:6px max(10px,calc(50% - 640px))}
+#bar h2{font-size:clamp(16px,2.6vw,24px);flex:1;padding-left:4px}
+#bar button:hover{background:#ffffff22}
+#dc,#cc{font-weight:600;white-space:nowrap}#cc::before{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:#ffc91f;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 2px #0004}
+#bar [aria-pressed=false]{text-decoration:line-through;opacity:.65}
+#box{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+#cv{display:block}
+#say{min-height:56px;padding:8px 16px 14px;text-align:center;font-size:17px;display:flex;gap:6px 14px;justify-content:center;align-items:center;flex-wrap:wrap}
+#skip{background:var(--void);color:var(--mass);font-weight:600}
+#pad{display:none;justify-content:space-between;padding:0 16px 22px}
+#pad div{display:flex;gap:10px}
+#pad button{width:84px;height:76px;background:var(--void);color:var(--mass);touch-action:none;padding:0}
+#pad #bj{width:120px}
+#pad svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){#bar{flex-wrap:wrap;justify-content:space-between}#bar button{padding:0 8px}#re{display:none}#bar h2{flex:1 0 100%;order:-1;text-align:center;font-size:20px;padding-top:6px}}
+@media(pointer:coarse){#pad{display:flex}}
+@media(pointer:coarse) and (max-height:500px){#say{position:absolute;bottom:0;left:0;right:0;min-height:0;padding:4px;font-size:14px}#pad{position:absolute;bottom:0;left:0;right:0;opacity:.6}#bar{padding-block:0}}
+#end{position:absolute;inset:0;background:var(--mass);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#end h2{font-size:clamp(32px,6vw,48px)}#end p{margin:0;max-width:46ch}#end button{background:var(--void);color:var(--mass);font-weight:600}
+</style>
+<div id="bar"><button id="back">Étages</button><h2 id="nm"></h2><span id="cc" role="img"></span><span id="dc"></span><button id="re">Rejouer</button><button id="mus" aria-pressed="true">Musique</button><button id="snd" aria-pressed="true">Son</button></div>
+<div id="box"><canvas id="cv" aria-label="Zone de jeu"></canvas><div id="end" hidden><h2>Vous êtes sorti</h2><p id="et"></p><button id="eb">Revoir l'immeuble</button></div></div>
+<div id="say"><span id="msg" role="status"></span><button id="skip" hidden>Passer ce niveau</button></div>
+<div id="pad"><div><button id="bl" aria-label="Gauche"><svg viewBox="0 0 34 34"><path d="M22 6L10 17l12 11"/></svg></button><button id="br" aria-label="Droite"><svg viewBox="0 0 34 34"><path d="M12 6l12 11-12 11"/></svg></button></div><button id="bj" aria-label="Sauter"><svg viewBox="0 0 34 34"><path d="M6 22L17 10l11 12"/></svg></button></div>
+</section>
+<script>
+// ---------------------------------------------------------------- moteur
+// Logique pure (aucun dessin) : le même code sert au jeu et au robot testeur.
+const T = 30, COLS = 32, ROWS = 18, PW = 18, PH = 24;
+const RUN = 3.8, JUMP = 9.6, GRAV = 0.55, VMAX = 11;
+
+// Construit la grille fixe d'un niveau à partir de sa liste d'objets
+function buildLevel(def) {
+  const [name, items, opt = {}] = def;
+  const grid = new Uint8Array(COLS * ROWS).fill(1);
+  const paint = (x, y, w, h, v) => {
+    for (let j = Math.max(0, y); j < Math.min(ROWS, y + h); j++)
+      for (let i = Math.max(0, x); i < Math.min(COLS, x + w); i++) grid[j * COLS + i] = v;
+  };
+  for (const r of opt.r || [[1, 5, 30, 8]]) paint(...r, 0);
+  const flat = items.flat(9), ents = [];
+  for (const o of flat) {
+    if (o.k === 'carve') paint(o.x, o.y, o.w, o.h, 0);
+    else if (o.k === 'fill') paint(o.x, o.y, o.w, o.h, 1);
+    else ents.push(o);
+  }
+  if (!ents.some(o => o.k === 'door')) ents.push({ k: 'door', x: 28, y: 12 });
+  const L = { name, grid, ents, s: opt.s || [2, 12], g: opt.g || 1, flip: !!opt.flip, sh: opt.sh || [], dark: !!opt.dark,
+    keys: ents.filter(o => o.k === 'key').length };
+  L.belts = ents.filter(o => o.k === 'belt').length;
+  L.toggles = ents.some(o => o.tg);
+  L.solids = ents.map((e, i) => i).filter(i => ents[i].k === 'block');
+  L.others = ents.map((e, i) => i).filter(i => !['block', 'fake'].includes(ents[i].k));
+  return L;
+}
+
+function newState(L) {
+  return {
+    t: 0, x: L.s[0] * T + 6, y: L.g > 0 ? (L.s[1] + 1) * T - PH : L.s[1] * T, vx: 0, vy: 0, g: L.g, gr: false,
+    co: 0, bu: 0, held: false, jp: false, lock: 0, port: -1, gz: -1, keys: 0, tog: 0, c: 0, dead: '', win: false, inv: false,
+    h: [], face: 1, ev: [],
+    e: L.ents.map(d => ({ x: d.x * T, y: d.y * T, ox: d.x * T, oy: d.y * T, s: d.m && !d.tr ? 0 : -1, d: 0, p: 0, on: !d.off && d.tg !== 2, seen: !d.hid })),
+  };
+}
+function cloneState(s) {
+  const n = { ...s, h: s.h.slice(), ev: [] };
+  n.e = s.e.map(o => ({ ...o }));
+  return n;
+}
+
+const hit = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+
+function solidAt(L, s, x, y) {
+  const x0 = Math.floor(x / T), x1 = Math.floor((x + PW - 0.01) / T), y0 = Math.floor(y / T), y1 = Math.floor((y + PH - 0.01) / T);
+  for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+    if (i < 0 || i >= COLS) return -1;
+    if (j < 0 || j >= ROWS) continue;
+    if (L.grid[j * COLS + i]) return -1;
+  }
+  for (const i of L.solids) {
+    const e = s.e[i], d = L.ents[i];
+    if (e.on && hit(x, y, PW, PH, e.x, e.y, d.w * T, d.h * T)) return i + 1;
+  }
+  return 0;
+}
+
+function inZone(L, s, z) { // z = [x1,x2,y1,y2]
+  const cx = (s.x + PW / 2) / T, cy = (s.y + PH / 2) / T;
+  return cx >= z[0] && cx <= z[1] && (z[2] === undefined || (cy >= z[2] && cy <= z[3]));
+}
+function fires(L, s, c) {
+  if (Array.isArray(c)) return inZone(L, s, c);
+  return (!c.z || inZone(L, s, c.z)) && (!c.air || !s.gr) && (!c.key || s.keys >= c.key) && (!c.T || s.t >= c.T) && (!c.left || s.vx < -1) && (!c.g || s.g === c.g);
+}
+
+function moveBlock(L, s, i, dx, dy) {
+  const e = s.e[i], d = L.ents[i], w = d.w * T, h = d.h * T;
+  const feet = s.g > 0 ? Math.abs(s.y + PH - e.y) < 1.5 : Math.abs(s.y - e.y - h) < 1.5;
+  const riding = e.on && s.gr && feet && s.x < e.x + w && s.x + PW > e.x;
+  e.x += dx; e.y += dy;
+  if (!e.on || s.dead) return;
+  if (riding) {
+    if (dx && !d.nc && !solidAt(L, s, s.x + dx, s.y)) s.x += dx;
+    if (dy && Math.abs(dy) <= 4) s.y = s.g > 0 ? e.y - PH : e.y + h;
+  }
+  if (hit(s.x, s.y, PW, PH, e.x, e.y, w, h)) {
+    if (dy > 0) s.y = e.y + h; else if (dy < 0) s.y = e.y - PH;
+    else if (dx > 0) s.x = e.x + w; else s.x = e.x - PW;
+    if (dy * s.g > 0 && s.vy * s.g < 0) s.vy = 0;
+  }
+  if (solidAt(L, s, s.x, s.y)) s.dead = 'ecrase';
+}
+
+function runEntity(L, s, i) {
+  const d = L.ents[i], e = s.e[i];
+  if (!d.m) { if (d.tr && e.s < 0 && fires(L, s, d.tr)) { e.s = 0; s.ev.push('piege'); } return; }
+  if (e.s < 0) { if (fires(L, s, d.tr)) { e.s = 0; e.d = 0; e.p = 0; } else return; }
+  if (e.s >= d.m.length) return;
+  const st = d.m[e.s];
+  const next = () => {
+    e.s++; e.d = 0; e.p = 0; e.ox = e.x; e.oy = e.y;
+    if (d.loop && e.s >= d.m.length) e.s = d.loop === true ? 0 : d.loop;
+  };
+  if (!Array.isArray(st)) { if (fires(L, s, st)) next(); return; } // attend une nouvelle condition
+  if (e.d < st[0]) { e.d++; return; }
+  if (st[1] === 'off' || st[1] === 'on') {
+    e.on = st[1] === 'on'; s.ev.push('piege');
+    if (e.on && d.k === 'block' && hit(s.x, s.y, PW, PH, e.x, e.y, d.w * T, d.h * T)) s.dead = 'ecrase';
+    return next();
+  }
+  if (e.p === 0) { e.ox = e.x; e.oy = e.y; if (!d.loop) s.ev.push('piege'); }
+  const tx = st[1] * T, ty = st[2] * T, len = Math.hypot(tx, ty), sp = st[3] || 7;
+  e.p = Math.min(len, e.p + sp);
+  const nx = len ? e.ox + tx * e.p / len : e.x, ny = len ? e.oy + ty * e.p / len : e.y;
+  if (d.k === 'block') moveBlock(L, s, i, nx - e.x, ny - e.y); else { e.x = nx; e.y = ny; }
+  e.fast = e.p < len && sp >= 6; // une porte qui file ne se laisse pas attraper
+  if (e.p >= len) next();
+}
+
+const portRect = (d, e) => [e.x + 4, e.y - T, 22, 2 * T];
+const doorRect = (d, e) => [e.x + 1, d.up ? e.y : e.y + T - 44, 28, 44];
+
+function step(L, s, inp) { // inp: {l, r, j}
+  if (s.dead || s.win) return s;
+  s.t++; s.ev.length = 0;
+  for (let i = 0; i < L.ents.length; i++) { runEntity(L, s, i); if (s.dead) return s; }
+
+  // zones d'inversion
+  s.inv = false;
+  const cx = s.x + PW / 2, cy = s.y + PH / 2;
+  let gz = -1;
+  for (const i of L.others) {
+    const d = L.ents[i], e = s.e[i];
+    if (!e.on) continue;
+    if (d.k === 'inv' && cx > e.x && cx < e.x + d.w * T && cy > e.y && cy < e.y + d.h * T) s.inv = !s.inv;
+    if (d.k === 'grav' && cx > e.x && cx < e.x + d.w * T && cy > e.y && cy < e.y + d.h * T) gz = i;
+  }
+  if (gz >= 0 && s.gz !== gz) { s.g = -s.g; s.gr = false; s.co = 0; s.ev.push('grav'); }
+  s.gz = gz;
+
+  // commandes
+  let dir = (inp.r ? 1 : 0) - (inp.l ? 1 : 0);
+  if (s.inv) dir = -dir;
+  if (dir) s.face = dir;
+  if (s.lock > 0) s.lock--;
+  else {
+    const a = s.gr ? 0.75 : 0.5, tv = dir * RUN;
+    s.vx = s.vx < tv ? Math.min(tv, s.vx + a) : Math.max(tv, s.vx - a);
+  }
+  if (inp.j && !s.held) s.bu = 6; else if (s.bu > 0) s.bu--;
+  s.held = !!inp.j;
+  if (s.co > 0) s.co--;
+  if (s.bu > 0 && (s.gr || s.co > 0)) {
+    s.bu = 0; s.co = 0; s.gr = false;
+    if (L.toggles) { // un saut sur deux : les éléments alternent
+      s.tog ^= 1; s.ev.push('bascule');
+      for (let i = 0; i < L.ents.length; i++) if (L.ents[i].tg) s.e[i].on = L.ents[i].tg === 1 + s.tog;
+      if (solidAt(L, s, s.x, s.y)) { s.dead = 'ecrase'; return s; }
+    }
+    if (L.flip) { s.g = -s.g; s.vy = s.g * 3; s.jp = false; s.ev.push('grav'); }
+    else { s.vy = -s.g * JUMP; s.jp = true; s.ev.push('saut'); }
+  }
+  if (s.jp && !inp.j && s.vy * s.g < -4) s.vy = -4 * s.g;
+  s.vy = Math.max(-16, Math.min(16, s.vy + GRAV * s.g));
+  if (s.vy * s.g > VMAX) s.vy = VMAX * s.g;
+
+  // déplacement
+  const bump = b => { if (b > 0 && !s.e[b - 1].seen) { s.e[b - 1].seen = true; s.ev.push('piege'); } };
+  let b;
+  if (s.vx) {
+    if ((b = solidAt(L, s, s.x + s.vx, s.y))) {
+      bump(b); const u = Math.sign(s.vx);
+      for (let k = 0; k < 16 && !solidAt(L, s, s.x + u, s.y); k++) s.x += u;
+      s.vx = 0;
+    } else s.x += s.vx;
+  }
+  const was = s.gr; s.gr = false;
+  const u = Math.sign(s.vy);
+  if ((b = solidAt(L, s, s.x, s.y + s.vy))) {
+    bump(b);
+    for (let k = 0; k < 16 && !solidAt(L, s, s.x, s.y + u); k++) s.y += u;
+    const ry = Math.round(s.y); if (!solidAt(L, s, s.x, ry)) s.y = ry;
+    if (u === s.g) { s.gr = true; s.co = 6; s.jp = false; if (!was && Math.abs(s.vy) > 4) s.ev.push('pose'); }
+    s.vy = 0;
+  } else s.y += s.vy;
+
+  if (s.y + PH > ROWS * T - 2 || s.y < 2) { s.dead = 'chute'; return s; }
+
+  // tapis roulants
+  if (L.belts && s.gr) for (const i of L.others) {
+    const d = L.ents[i], e = s.e[i], m = s.x + PW / 2;
+    if (d.k === 'belt' && Math.abs(s.y + PH - e.y) < 2 && m > e.x && m < e.x + d.w * T) {
+      const v = e.s >= 0 ? d.v2 : d.v; if (v && !solidAt(L, s, s.x + v, s.y)) s.x += v;
+    }
+  }
+  // pièces
+  if (L.coins) L.coins.forEach((c, i) => { if (!(s.c >> i & 1) && Math.hypot(s.x + PW / 2 - c[0], s.y + PH / 2 - c[1]) < 23) { s.c |= 1 << i; s.ev.push('piece'); } });
+
+  // ombres
+  if (L.sh.length) {
+    if (s.h.length || s.x !== L.s[0] * T + 6 || !s.gr) {
+      s.h.push([s.x, s.y]);
+      const mx = Math.max(...L.sh) + 1; if (s.h.length > mx) s.h.shift();
+    }
+    for (const q of L.sh) { const p = s.h[s.h.length - 1 - q]; if (p && hit(s.x + 5, s.y + 5, PW - 10, PH - 10, p[0] + 3, p[1] + 3, PW - 6, PH - 6)) { s.dead = 'ombre'; return s; } }
+  }
+
+  // objets
+  const X = s.x, Y = s.y, mx = X + PW / 2, my = Y + PH / 2;
+  let touchPort = -1;
+  for (const i of L.others) {
+    const d = L.ents[i], e = s.e[i];
+    if (!e.on) continue;
+    switch (d.k) {
+      case 'spike': {
+        if (d.fake) break;
+        const v = d.dir === 'u' || d.dir === 'd', w = (v ? d.n : 1) * T, h = (v ? 1 : d.n) * T;
+        const r = d.dir === 'u' ? [e.x + 7, e.y + 12, w - 14, h - 12] : d.dir === 'd' ? [e.x + 7, e.y, w - 14, h - 12]
+          : d.dir === 'r' ? [e.x, e.y + 7, w - 12, h - 14] : [e.x + 12, e.y + 7, w - 12, h - 14];
+        if (hit(X + 2, Y, PW - 4, PH, ...r)) s.dead = 'pic';
+        break;
+      }
+      case 'saw': {
+        const nx = Math.max(X + 2, Math.min(e.x, X + PW - 2)), ny = Math.max(Y + 2, Math.min(e.y, Y + PH - 2));
+        if ((nx - e.x) ** 2 + (ny - e.y) ** 2 < (d.rad - 3) ** 2) s.dead = 'scie';
+        break;
+      }
+      case 'spring':
+        if (s.vy * s.g >= 0 && hit(X, Y, PW, PH, e.x + 2, s.g > 0 ? e.y + 16 : e.y, 26, 14)) {
+          s.vy = -s.g * d.p; s.gr = false; s.co = 0; s.jp = false; s.ev.push('ressort');
+          if (d.px) { s.vx = d.px; s.lock = d.lk || 22; }
+        }
+        break;
+      case 'key': if (hit(X, Y, PW, PH, e.x + 4, e.y + 4, 22, 22)) { e.on = false; s.keys++; s.ev.push('cle'); } break;
+      case 'fdoor': if (mx > e.x + 5 && mx < e.x + 25 && hit(X, Y, PW, PH, ...doorRect(d, e))) s.dead = 'porte'; break;
+      case 'door': if (!e.fast && s.keys >= L.keys && mx > e.x + 3 && mx < e.x + 27 && hit(X, Y + 4, PW, PH - 8, ...doorRect(d, e))) { s.win = true; s.ev.push('win'); } break;
+      case 'portal': {
+        const r = portRect(d, e);
+        if (mx > r[0] && mx < r[0] + r[2] && my > r[1] && my < r[1] + r[3]) {
+          touchPort = i;
+          if (s.port < 0) {
+            const id = d.to2 && e.s >= 0 ? d.to2 : d.to; if (!id) break;
+            const j = L.ents.findIndex(o => o.k === 'portal' && o.id === id), f = s.e[j];
+            s.x = f.x + T / 2 - PW / 2; s.y = L.ents[j].up ? f.y - T : f.y + T - PH; s.gr = false; s.co = 0;
+            touchPort = j; s.port = j; s.ev.push('portail');
+          }
+        }
+      }
+    }
+    if (s.dead || s.win) return s;
+    if (s.ev[s.ev.length - 1] === 'portail') break;
+  }
+  s.port = touchPort;
+  return s;
+}
+
+// ---------------------------------------------------------------- niveaux
+// Unités : tuiles (32 x 18). Pièce par défaut : x 1 à 30, y 5 à 12, sol à y = 13.
+// Un piège = un objet + une condition de déclenchement [x1,x2,(y1,y2)] + des mouvements [délai, dx, dy, vitesse].
+const E = (k, x, y, tr, m, o) => ({ k, x, y, tr, m, ...o });
+const carve = (x, y, w, h) => ({ k: 'carve', x, y, w, h });
+const fill = (x, y, w, h) => ({ k: 'fill', x, y, w, h });
+const hole = (x, w) => carve(x, 13, w, 5);                                   // trou visible
+const holeUp = (x, w) => carve(x, 0, w, 5);                                  // trou au plafond
+const B = (x, y, w, h, tr, m, o) => E('block', x, y, tr, m, { w, h, ...o });
+const P = (x, w, tr, dl = 0, o) => [hole(x, w), B(x, 13, w, 5, tr || [x - 0.4, x + w + 0.4], [[dl, 0, 6, 9]], o)]; // sol qui tombe
+const PU = (x, w, tr, dl = 0) => [holeUp(x, w), B(x, 0, w, 5, tr || [x - 0.4, x + w + 0.4], [[dl, 0, -6, 9]])];     // plafond qui s'envole
+const PF = (x, y, w, tr, dl = 0, o) => B(x, y, w, 1, tr, [[dl, 0, 22 - y, 9]], o);                                  // plateforme qui tombe
+const MH = (x, w, dx, tr, dl = 0, sp = 7) => {                               // trou qui se déplace
+  const a = Math.min(x, x + dx), n = Math.abs(dx), m = [[dl, dx, 0, sp]], o = { nc: 1 };
+  return [carve(a, 13, n + w, 5), dx > 0
+    ? [B(x + w, 13, n, 5, tr, m, o), B(x - n, 13, n, 5, tr, m, o)]
+    : [B(x - n, 13, n, 5, tr, m, o), B(x + w, 13, n, 5, tr, m, o)]];
+};
+const S = (x, y, n, dir, tr, m, o) => E('spike', x, y, tr, m, { n, dir, ...o });
+const U = (x, n, tr, dl = 0, o = {}) => S(x, o.y || 13, n, 'u', tr, [[dl, 0, -1, 6], ...(o.back ? [[o.back, 0, 1, 4]] : [])], o);
+const DN = (x, n, tr, dl = 0, o = {}) => S(x, o.y ?? 4, n, 'd', tr, [[dl, 0, o.h ?? 10, o.sp || 10]], o);
+const DP = (x, n, tr, dl = 0, o = {}) => S(x, o.y ?? 4, n, 'd', tr, [[dl, 0, 1, 6], ...(o.back ? [[o.back, 0, -1, 4]] : [])], o);
+const CR = (x, w, tr, dl = 0, o) => B(x, -4, w, 9, tr, [[dl, 0, 8, 12], [30, 0, -8, 4]], o);     // presse
+const RW = (x, h, tr, dl = 0, w = 1, o) => B(x, 13, w, h, tr, [[dl, 0, -h, 6]], o);              // mur qui sort du sol
+const SAW = (x, y, rad, tr, m, o) => E('saw', x, y, tr, m, { rad, ...o });
+const SP = (x, y, p = 13, o = {}) => E('spring', x, y, o.tr, o.m, { p, ...o });
+const PO = (id, to, x, y, o = {}) => E('portal', x, y, o.tr, o.m, { id, to, ...o });
+const K = (x, y, tr, m) => E('key', x, y, tr, m);
+const G = (x, y, w, h, n) => B(x, y, w, h, { key: n }, [[0, 'off']], { gate: n });
+const I = (x, y, w, h, tr, m, o) => E('inv', x, y, tr, m, { w, h, ...o });
+const GZ = (x, y, w, h, tr, m, o) => E('grav', x, y, tr, m, { w, h, ...o });
+const FD = (x, y, tr, m, o) => E('fdoor', x, y, tr, m, o);
+const FK = (x, y, w, h) => E('fake', x, y, null, null, { w, h });
+const HB = (x, y, w = 1) => B(x, y, w, 1, null, null, { hid: 1 });
+const D = (x, y, tr, m, o) => E('door', x, y, tr, m, o);
+const BE = (x, w, v, tr, v2 = -v, y = 13) => E('belt', x, y, tr, null, { w, v, v2 });          // tapis roulant (v2 après déclenchement)
+const TB = (tg, x, y, w, h) => E('block', x, y, null, null, { w, h, tg });                     // bloc présent un saut sur deux
+const TS = (tg, x, n) => S(x, 12, n, 'u', null, null, { tg });                                 // pics présents un saut sur deux
+const FL = { flip: 1 };
+
+const CHAPTERS = [
+  { t: 'Le sol ment', d: 'Le sol tombe, glisse et recule.', c: ['#f3c9a8', '#7a2f1d', '#ffffff'], l: [
+    ['Tout droit', [P(14, 3, [13.6, 18])]],
+    ['Un seul trou', [hole(11, 2), P(15, 3, [14.4, 19])]],
+    ['Prenez de l\'élan', [P(8, 1, [7.2, 10]), hole(9, 2), P(24, 3, [22.8, 28])]],
+    ['Le trou est timide', [MH(10, 3, 4, { z: [8, 14], air: 1 })]],
+    ['Ne traînez pas', [[...Array(11)].map((_, i) => P(5 + i * 2, 2, [4, 30], i === 5 ? 12 : 30 + i * 17))]],
+    ['Trois dalles solides', [carve(6, 13, 19, 5), B(8, 13, 3, 1), PF(13, 13, 3, [12.6, 17], 24), B(18, 13, 4, 1, { z: [15, 19], air: 1 }, [[0, 1, 0, 4]])]],
+    ['Zone de repos', [P(1, 4, { T: 50 }), P(9, 2, { z: [6.5, 12], air: 1 }), P(25, 3, [24.4, 29])]],
+    ['Descente tranquille', [fill(1, 9, 27, 1), D(3, 12), P(18, 3, [15, 21.6, 10, 13]), P(8, 3, [7, 11.6, 10, 13], 0)], { s: [2, 8] }],
+    ['L\'autre rive', [carve(12, 13, 4, 5), B(14, 13, 2, 5, { z: [9, 14], air: 1 }, [[0, 1.4, 0, 6]], { nc: 1 }), P(20, 3, [19.6, 24])]],
+    ['Rez-de-chaussée garanti', [P(5, 2, [4.6, 8]), MH(11, 3, 3, { z: [9, 14], air: 1 }), P(19, 2, [18.6, 22]), P(23, 3, [22.4, 27.4])]],
+  ] },
+  { t: 'Pics de colère', d: 'Les pics sortent, tombent et vous suivent.', c: ['#bfe0e8', '#123a4a', '#ff5a3c'], l: [
+    ['Petit bouquet', [S(11, 12, 1, 'u'), U(14, 2, [13, 17])]],
+    ['Saut facile', [S(14, 12, 2, 'u', { z: [11, 17], air: 1 }, [[0, 2, 0, 5]])]],
+    ['Attention à la tête', [DN(9, 2, [7.5, 11]), DN(15, 3, [12.5, 18]), DN(22, 2, [20, 24], 14)]],
+    ['On vous raccompagne', [B(-6, 5, 7, 8, [5, 31], [[0, 27, 0, 3.1]], { nc: 1 }), S(1, 5, 8, 'r', [5, 31], [[0, 27, 0, 3.1]]), U(12, 2, [9.5, 15]), S(18, 12, 1, 'u'), U(23, 2, [20.4, 26])]],
+    ['Champ de pics mortels', [S(9, 12, 6, 'u', null, null, { fake: 1 }), U(16, 2, [15, 19]), U(6, 2, { z: [4, 8.4], air: 1 })]],
+    ['Le jardinier', [SAW(27, 12.6, 22, [7, 30], [[0, -24, 0, 5], [20, 24, 0, 6]]), U(14, 1, [12.4, 16])]],
+    ['Pas japonais', [carve(6, 13, 19, 4), S(6, 16, 19, 'u'), B(8, 13, 3, 4), B(13, 13, 3, 4), B(18, 13, 5, 4), S(8, 13, 1, 'u', [8.6, 12], [[0, 0, -1, 6]]), S(13, 13, 3, 'u', { z: [10, 14], air: 1 }, [[0, 0, -1, 6], [45, 0, 1, 4]]), S(21, 13, 1, 'u', [19, 22], [[0, 0, -1, 6]])]],
+    ['Prenez votre temps', [U(1, 4, { T: 45 }), DP(10, 3, [8, 13]), U(16, 2, { z: [12, 18], air: 1 }), DN(19, 2, [18, 21.5]), U(25, 2, [23.6, 28])], { r: [[1, 9, 30, 4]] }],
+    ['Escalier de service', [B(7, 11, 5, 2), B(13, 9, 5, 4), B(19, 7, 5, 6), S(8, 11, 1, 'u', [9.2, 13], [[0, 0, -1, 6]]), S(16, 9, 2, 'u', { z: [11, 15], air: 1 }, [[0, 0, -1, 6], [50, 0, 1, 4]]), S(22, 7, 1, 'u', [19.6, 24], [[0, 0, -1, 6]]), U(25, 2, { z: [23, 27], air: 1 })], { r: [[1, 2, 30, 11]] }],
+    ['Le bouquet final', [S(8, 12, 1, 'u', { z: [5, 9], air: 1 }, [[0, 2, 0, 5]]), DN(13, 2, [11, 15]), U(17, 2, [15.8, 19]), SAW(29, 12.6, 20, [19, 30], [[0, -27, 0, 5]]), U(25, 2, [23.4, 28], 4)]],
+  ] },
+  { t: 'Porte de sortie', d: 'La porte n\'a aucune envie de vous voir.', c: ['#f6dc6b', '#4a2b6b', '#e8385d'], l: [
+    ['Elle est juste là', [D(28, 12, [25, 31], [[0, -26, 0, 14]]), P(13, 3, { z: [10, 17], left: 1 })]],
+    ['Porte à l\'étage', [B(27, 13, 3, 4, [23, 31], [[0, 0, -4, 5]]), D(28, 12, [23, 31], [[0, 0, -4, 5]]), B(22, 13, 3, 2, [23, 31], [[10, 0, -2, 4]])]],
+    ['Deux sorties', [FD(28, 12), D(3, 12, null, null, { }), P(13, 3, { z: [9, 18], left: 1 }), FK(1, 5, 5, 8)], { s: [8, 12] }],
+    ['Un peu de patience', [D(12, 12, [9.5, 14], [[0, 8, 0, 9], { z: [17.5, 22] }, [0, 8, 0, 9], { z: [26, 31] }, [0, -25, 0, 14]]), P(15, 2, [14.4, 18]), U(8, 2, { z: [5, 11], left: 1 })]],
+    ['Elle est tombée', [carve(1, 13, 30, 4), B(1, 9, 26, 1), D(24, 8, [21, 27], [[0, 0, 7, 9], { z: [1, 31, 12, 17] }, [0, -21, 0, 8]]), S(12, 16, 3, 'u', { z: [10, 20, 12, 17] }, [[0, 0, -1, 6]])], { s: [2, 8], r: [[1, 4, 30, 12]] }],
+    ['Trois portes, une bonne', [FD(12, 12), FD(20, 12, [15, 30], [[0, 8, 0, 6]]), D(28, 12, [15, 30], [[0, -8, 0, 6]])]],
+    ['Elle vient vers vous', [FD(28, 12, [5, 31], [[0, -27, 0, 4.4]]), D(28, 8), B(26, 9, 4, 1), B(20, 11, 5, 2), S(22, 11, 1, 'u', [19, 25], [[0, 0, -1, 6]])]],
+    ['Service en salle', [D(10, 9, null, [[0, 14, 0, 2], [10, -14, 0, 2]], { loop: 1 }), B(8, 10, 3, 1), B(14, 10, 3, 1, { z: [11, 16], air: 1 }, [[6, 0, 8, 9]]), B(20, 10, 3, 1), B(4, 11, 2, 2), U(8, 1, [6.6, 10]), S(9, 12, 20, 'u')]],
+    ['Elle a oublié ses clés', [D(28, 12, [24, 31], [[0, 0, -9, 12], { z: [1, 6] }, [0, 0, 9, 12]]), DN(15, 3, { z: [13, 19], left: 1 }), P(9, 2, { z: [6, 12.4], left: 1 }), U(20, 2, { z: [17, 23], T: 330 })]],
+    ['Dernier appel', [D(28, 12, [24.5, 31], [[0, -14, 0, 12], { z: [12, 18] }, [0, -11, 0, 12], { z: [1, 6.5] }, [0, 25, 0, 16]]), P(20, 2, { z: [18, 24], left: 1 }), U(9, 2, { z: [7, 12], left: 1 }), DN(16, 2, { z: [9, 18.4], T: 200 }, 20)]],
+  ] },
+  { t: 'Tête en l\'air', d: 'Sauter inverse la gravité.', c: ['#c9c4f4', '#2a1f6b', '#ffd84a'], l: [
+    ['Haut et bas', [S(10, 12, 6, 'u'), DP(17, 3, [14, 20])], FL],
+    ['Plafond praticable', [S(8, 12, 5, 'u'), S(16, 5, 5, 'd'), U(22, 1, [20, 24]), S(24, 12, 2, 'u')], FL],
+    ['Fenêtre de toit', [S(8, 12, 4, 'u'), PU(13, 3, [11.8, 17]), S(17, 12, 4, 'u'), PU(21, 3, [19.6, 25])], FL],
+    ['Porte au plafond', [D(28, 5, [24, 31], [[0, 0, 196 / 30, 8]], { up: 1 }), S(8, 12, 4, 'u'), S(14, 5, 4, 'd'), S(20, 12, 7, 'u', [18, 30], [[0, 0, 1, 6]])], FL],
+    ['Circulation alternée', [SAW(10, 9, 26, null, [[0, 0, 3, 2.4], [0, 0, -7, 2.4], [0, 0, 4, 2.4]], { loop: 1 }), SAW(16, 9, 26, null, [[0, 0, -3, 2.8], [0, 0, 6.5, 2.8], [0, 0, -3.5, 2.8]], { loop: 1 }), SAW(22, 9, 26, null, [[0, 0, 3, 3], [0, 0, -7, 3], [0, 0, 4, 3]], { loop: 1 }), U(25, 2, [23.5, 28])], FL],
+    ['Faux plafond', [B(7, 5, 3, 5), B(13, 8, 3, 5), B(19, 5, 3, 5), S(10, 12, 3, 'u', [8, 13], [[10, 0, 1, 6]]), S(16, 5, 3, 'd'), S(22, 13, 3, 'u', [18.5, 25], [[0, 0, -1, 6]]), S(13, 8, 3, 'u', { z: [11, 16] , T: 1 }, [[0, 0, -1, 6]])], FL],
+    ['Presse à agrumes', [CR(9, 3, [8, 12.4]), CR(15, 3, [13, 18], 8), CR(21, 3, [20, 24]), S(12, 12, 2, 'u')], FL],
+    ['Quelqu\'un vous suit', [B(-6, 5, 7, 8, [4.5, 31], [[0, 27, 0, 3.0]], { nc: 1 }), S(1, 5, 8, 'r', [4.5, 31], [[0, 27, 0, 3.0]]), S(8, 12, 3, 'u'), S(14, 5, 3, 'd'), S(19, 12, 3, 'u'), DP(23, 2, [19, 25])], FL],
+    ['Entre deux vides', [hole(6, 20), holeUp(6, 20), B(8, 11, 4, 1), B(13, 5, 4, 1), B(18, 12, 4, 1, [16.5, 23], [[16, 0, 6, 9]]), B(23, 5, 3, 1)], FL],
+    ['Le monde à l\'envers', [S(7, 12, 4, 'u'), PU(11, 2, [9.4, 14]), S(15, 5, 4, 'd'), U(14, 1, { z: [11, 15.6], g: 1 }, 14), CR(20, 2, [19, 22.4]), S(23, 12, 3, 'u'), D(28, 12, [25.5, 31], [[0, 0, -196 / 30, 9]])], FL],
+  ] },
+  { t: 'L\'autre gauche', d: 'Dans les zones hachées, gauche et droite s\'échangent.', c: ['#f7bcd0', '#5a1238', '#12b5a6'], l: [
+    ['Changement de sens', [I(10, 5, 8, 8), hole(8, 1), P(18, 2, [17, 21])]],
+    ['Petit saut inversé', [I(11, 5, 5, 8), hole(12, 2), U(16, 2, [14.6, 18.4])]],
+    ['Zone mobile', [I(20, 5, 5, 8, [7, 31], [[0, -12, 0, 6], [30, 12, 0, 3]]), hole(12, 2), hole(18, 2)]],
+    ['Frontière', [I(9, 5, 4, 8), I(16, 5, 4, 8), hole(12, 2), hole(19, 2), U(23, 2, [21.6, 26])]],
+    ['Reculer pour avancer', [I(8, 5, 18, 8), B(-6, 5, 7, 8, [5, 31], [[20, 27, 0, 2.6]], { nc: 1 }), S(1, 5, 8, 'r', [5, 31], [[20, 27, 0, 2.6]]), S(13, 12, 1, 'u'), U(19, 2, [16.8, 21.6])]],
+    ['Au dernier moment', [I(12, 5, 4, 8, { z: [11, 17], air: 1 }, [[0, 'on'], [70, 'off']], { off: 1 }), hole(13, 2), I(21, 5, 4, 8, { z: [20, 26], air: 1 }, [[0, 'on'], [70, 'off']], { off: 1 }), hole(22, 2)]],
+    ['Double négation', [I(8, 5, 10, 8), I(13, 5, 10, 8), hole(10, 1), hole(15, 2), P(20, 1, [19, 22]), DN(17, 1, [16, 18.6])]],
+    ['À la carte', [I(7, 5, 19, 4), B(8, 11, 2, 2), hole(12, 3), B(16, 11, 3, 1), S(16, 12, 6, 'u'), P(23, 2, [22.3, 26])]],
+    ['Demi-tour', [I(1, 5, 12, 8, [23, 31], [[0, 'on']], { off: 1 }), D(28, 12, [25, 31], [[0, -25, 0, 14]]), hole(9, 2), P(16, 2, { z: [13, 20], left: 1 }), P(5, 1, { z: [4, 8.4], left: 1 })]],
+    ['Gauche, droite, gauche', [I(6, 5, 3, 8), I(12, 5, 3, 8), I(18, 5, 3, 8), I(24, 5, 3, 8, { z: [22, 26], air: 1 }, [[0, 'on']], { off: 1 }), hole(8, 2), S(12, 12, 1, 'u'), U(16, 2, [14.6, 18]), hole(20, 2), hole(24, 2)]],
+  ] },
+  { t: 'Faux rebonds', d: 'Les ressorts envoient haut. Parfois trop haut.', c: ['#c5e6a6', '#1f4a2c', '#ff4fa0'], l: [
+    ['Ça rebondit', [B(12, 8, 3, 5), SP(10, 12, 13.5), S(15, 12, 13, 'u'), B(18, 9, 3, 4), B(24, 9, 6, 4), D(28, 8), S(24, 9, 2, 'u', [21, 26], [[0, 0, -1, 6], [60, 0, 1, 4]])], { r: [[1, 2, 30, 11]] }],
+    ['Trop d\'élan', [B(16, 10, 1, 3), SP(14, 12, 15), DP(13, 3, [9, 17], 0, { back: 70 }), B(10, 11, 2, 2), U(20, 2, [16.6, 22], 4)]],
+    ['Le ressort est timide', [SP(13, 12, 14, { tr: [11, 16], m: [[0, -7, 0, 6]] }), B(16, 8, 2, 5), U(18, 2, [16, 20]), P(24, 2, [23.4, 27])], { r: [[1, 2, 30, 11]] }],
+    ['Trampoline sur vide', [hole(7, 18), B(9, 14, 2, 1), SP(9, 13, 12.5), B(14, 14, 3, 1), SP(14, 13, 12.5, { tr: { z: [10, 15], air: 1 }, m: [[8, 1, 0, 2]] }), B(19, 14, 3, 1, [16, 23], [[45, 0, 6, 9]]), SP(20, 13, 12.5, { tr: [16, 23], m: [[45, 0, 6, 9]] })]],
+    ['Catapulte', [SP(6, 12, 11, { px: 8, lk: 34 }), hole(8, 7), P(18, 3, [16, 21]), S(23, 12, 1, 'u'), SP(25, 12, 9, { px: -9, lk: 26 })]],
+    ['Ascenseur express', [B(7, 9, 3, 1), B(13, 6, 4, 1), SP(4, 12, 13), SP(9, 8, 12), S(14, 6, 1, 'u', [12, 17, 2, 7], [[0, 0, -1, 6], [50, 0, 1, 4]]), B(19, 5, 1, 8), B(16, 9, 3, 1), SP(17, 8, 14, { tr: [16, 19, 5, 9], m: [[4, 0, 9, 9]] }), S(4, 1, 1, 'd', [3, 6], [[0, 0, 2, 5]]), S(10, 12, 8, 'u'), U(21, 3, [18.6, 25])], { r: [[1, 2, 30, 11]] }],
+    ['Couloir à ressorts', [S(9, 4, 14, 'd', [8, 24], [[0, 0, 1, 6]]), SP(9, 12, 7), SP(13, 12, 8), SP(18, 12, 9, { tr: [16, 20], m: [[0, 2, 0, 7]] }), S(11, 12, 1, 'u'), S(15, 12, 2, 'u'), U(23, 2, [21, 26])]],
+    ['Réception soignée', [SP(7, 12, 15), B(11, 7, 2, 6), DN(7, 1, { z: [6, 10, 2, 7] }, 20, { y: 1, h: 13 }), U(13, 3, { z: [11, 16], air: 1 }), SP(18, 12, 14, { tr: [16.8, 20], m: [[0, 'off']] }), B(21, 11, 2, 2), P(25, 2, [23, 28])], { r: [[1, 2, 30, 11]] }],
+    ['La porte adore sauter', [D(28, 12, [24, 31], [[0, 0, -7, 8]]), B(27, 7, 4, 1), B(27, 8, 4, 1, null, null), SP(21, 12, 14, { tr: [25, 31], m: [[0, 3, 0, 5]] }), U(12, 2, [10.6, 15]), U(26, 1, [24, 30], 30)], { r: [[1, 2, 30, 11]] }],
+    ['Grand huit', [SP(6, 12, 12, { px: 6, lk: 30 }), hole(8, 5), B(15, 9, 2, 4), SP(13, 12, 14, { tr: { z: [6, 14], air: 1 }, m: [[0, 1, 0, 3]] }), S(17, 12, 4, 'u'), B(21, 11, 3, 2), S(23, 11, 1, 'u', { z: [18, 24], air: 1 }, [[0, 0, -1, 6]]), P(25, 2, [23.5, 28])]],
+  ] },
+  { t: 'Aller simple', d: 'Les portails relient deux endroits. En théorie.', c: ['#aadbd2', '#0f2f3d', '#ff8a1f'], l: [
+    ['Raccourci', [B(15, 5, 2, 8), PO('a', 'b', 12, 12), PO('b', 'a', 19, 12), P(21, 3, [20.4, 25])]],
+    ['Le bon ou l\'autre', [B(15, 5, 2, 8), PO('a', 'c', 8, 12), PO('b', 'd', 12, 12), PO('c', '', 3, 7), B(1, 8, 5, 1), S(1, 7, 2, 'u'), S(4, 7, 2, 'u'), PO('d', '', 19, 12), U(23, 2, [21.6, 26])]],
+    ['Portail farceur', [B(15, 5, 2, 8), PO('a', 'b', 12, 12, { to2: 'c', tr: { z: [9, 14] } }), PO('b', 'a', 26, 12), PO('c', 'a', 19, 12), hole(21, 3), P(20, 1, [19.8, 22])]],
+    ['Chute continue', [hole(10, 9), PO('a', 'b', 12, 16), PO('b', '', 14, 6), PO('c', 'd', 16, 16), PO('d', '', 24, 6), P(23, 2, [22.6, 25.4], 2)]],
+    ['Correspondance', [B(10, 5, 1, 8), B(20, 5, 1, 8), PO('a', 'b', 7, 12), PO('b', '', 12, 12), PO('c', 'd', 17, 12, { tr: [15, 19], m: [[0, -3, -3, 6]] }), PO('d', '', 22, 12), U(24, 2, [22.8, 27]), S(15, 12, 1, 'u')]],
+    ['Porte à porte', [B(16, 5, 1, 8), PO('a', 'b', 13, 12), PO('b', '', 18, 12), D(28, 12, [24, 31], [[0, -25, 0, 14]]), PO('e', 'f', 29, 12, { off: 1, tr: [24, 31], m: [[10, 'on']] }), PO('f', '', 9, 12), P(5, 2, { z: [4, 8.6], left: 1 })]],
+    ['Quai central', [fill(1, 9, 30, 1), PO('a', 'c', 9, 8), PO('b', 'd', 16, 8), PO('e', 'c', 23, 8), PO('c', '', 5, 12), PO('d', '', 18, 12), U(3, 2, [4, 7, 10, 13], 40), U(6, 3, [4, 7, 10, 13], 10), P(22, 3, [20.6, 26, 10, 13]), U(13, 1, { z: [11, 14], air: 1 }, 0, { y: 9 })], { s: [2, 8] }],
+    ['Élan conservé', [PO('a', 'b', 8, 12, { tr: [6, 9], m: [[0, 3, 0, 4]] }), PO('b', '', 14, 6), hole(12, 5), B(21, 11, 1, 2), P(22, 2, [21, 25]), S(25, 4, 3, 'd', [23, 29], [[0, 0, 1, 6]])]],
+    ['Tapis roulant', [B(14, 5, 1, 8), PO('a', 'b', 11, 12), PO('b', 'a', 17, 12, { tr: [16, 19], m: [[40, 9, 0, 2]] }), SAW(28, 12.6, 20, [15, 31], [[0, -12, 0, 4], [30, 12, 0, 4]]), P(20, 2, [19, 23])]],
+    ['Terminus', [B(9, 5, 1, 8), B(18, 5, 1, 8), PO('a', 'b', 6, 12), PO('b', '', 11, 12), PO('c', 'a2', 15, 12, { to2: 'd', tr: { z: [11, 17], air: 1 } }), PO('a2', '', 2, 7), PO('d', '', 20, 12), U(13, 1, [11.8, 15]), D(28, 12, [25, 31], [[0, -4, 0, 9]]), P(22, 2, [21, 24.6])]],
+  ] },
+  { t: 'Clé en main', d: 'Ramassez toutes les clés pour ouvrir la porte.', c: ['#f1b56b', '#3a1f14', '#2f7dff'], l: [
+    ['Prenez la clé', [K(14, 11), P(17, 3, { z: [16, 21], key: 1 })]],
+    ['Retour à l\'accueil', [K(27, 12), D(3, 12), P(18, 3, { z: [16, 22], key: 1 }), U(10, 2, { z: [8, 13], key: 1 })], { s: [8, 12] }],
+    ['La clé des champs', [K(12, 12, [9, 15], [[0, 9, 0, 6], { z: [18.5, 24] }, [0, 0, -4, 6]]), B(17, 11, 3, 2), U(21, 2, [18, 24]), P(25, 2, { z: [23, 28], key: 1 })]],
+    ['Grille de sécurité', [K(4, 8), B(3, 9, 3, 1), B(7, 11, 2, 1), G(15, 5, 1, 8, 1), P(12, 2, { z: [11, 15], key: 1 }), DN(17, 2, { z: [15.6, 19], key: 1 })]],
+    ['Deux clés valent mieux', [K(10, 10), K(28, 9), B(24, 11, 3, 1), D(2, 12), U(9, 2, [8.6, 11.4], 26), S(24, 11, 1, 'u', { z: [22, 28], key: 1 }, [[24, 0, -1, 6]]), P(16, 3, { z: [14, 20], key: 2 })], { s: [5, 12] }],
+    ['Sous clé', [K(15, 12), RW(13, 3, { key: 1 }), RW(17, 3, { key: 1 }), CR(14, 3, { key: 1 }, 70), B(14, 13, 1, 1, { key: 1 }, [[12, 0, -1, 4]]), U(20, 2, [18, 22])]],
+    ['Trousseau', [K(9, 10), K(15, 10), K(21, 10), hole(8, 3), hole(14, 3), P(20, 3, { z: [18, 24], key: 2 }), P(25, 2, { z: [23.6, 28], key: 3 })]],
+    ['Elle n\'est pas à vous', [K(20, 12), SAW(29, 6, 20, { key: 1 }, [[0, 0, 6.6, 8], [0, -27, 0, 5]]), D(3, 12, { z: [2, 10], key: 1 }, [[0, 25, 0, 16]]), P(12, 2, { z: [10, 16], key: 1 }), U(24, 2, { z: [22, 26], key: 1 })], { s: [6, 12] }],
+    ['Double serrure', [fill(1, 9, 24, 1), K(3, 12), K(28, 7), B(27, 8, 3, 1), G(8, 10, 1, 3, 1), D(3, 8), P(14, 3, [12, 18.4, 10, 13]), S(12, 9, 2, 'u', { z: [10, 15, 5, 9], key: 2 }, [[0, 0, -1, 6]]), B(25, 11, 2, 1)], { s: [2, 8] }],
+    ['Coffre-fort', [K(6, 10), B(5, 11, 3, 1), G(11, 5, 1, 8, 1), K(17, 12, [14, 18], [[0, 3, -2, 6]]), G(23, 5, 1, 8, 2), P(14, 2, [13, 17]), CR(19, 3, { key: 2 }, 24), P(25, 2, [24, 28]), U(8, 2, { key: 1, z: [6, 10] })]],
+  ] },
+  { t: 'Ton ombre', d: 'Elle refait tout ce que vous avez fait, avec un temps de retard.', c: ['#d9d3cb', '#22201f', '#8f2bff'], l: [
+    ['Pas de panique', [P(24, 2, [23, 28]), hole(12, 2), U(17, 2, [15.4, 19.4])], { sh: [45] }],
+    ['Aller-retour', [D(28, 12, [24, 31], [[0, -25, 0, 14]]), hole(14, 2)], { sh: [70] }],
+    ['Ne l\'attendez pas', [RW(12, 2, [9, 13]), RW(18, 2, [15.5, 19]), U(14, 1, [12, 16]), P(24, 2, [23, 27])], { sh: [32] }],
+    ['La clé au fond', [K(26, 12), D(3, 12), hole(15, 2), U(8, 2, { z: [6, 11], key: 1 })], { s: [6, 12], sh: [80] }],
+    ['Deux étages', [fill(1, 9, 27, 1), D(2, 12), P(12, 3, [10, 16, 10, 13]), S(20, 9, 1, 'u', [18, 22, 5, 9], [[0, 0, -1, 6]])], { s: [2, 8], sh: [50] }],
+    ['Deux fois vous', [hole(9, 2), P(16, 2, [15, 19]), D(28, 12, [25, 31], [[0, -8, 0, 9]]), U(25, 1, [22, 26], 40)], { sh: [40, 75] }],
+    ['Il faut attendre', [SAW(14, 5, 30, null, [[0, 0, 7, 4], [6, 0, -7, 4], [6, 0, 0.01, 1]], { loop: 1 }), SAW(20, 12, 30, null, [[0, 0, -7, 4], [6, 0, 7, 4], [6, 0, 0.01, 1]], { loop: 1 }), P(24, 2, [23, 27])], { sh: [55] }],
+    ['Chacun sa clé', [K(14, 10), K(3, 12), K(28, 12), D(16, 12), P(21, 2, { z: [18, 25], key: 2 })], { s: [8, 12], sh: [90] }],
+    ['Portail pour deux', [B(15, 5, 1, 8), PO('a', 'b', 12, 12), PO('b', '', 28, 12), D(18, 12, { z: [17, 23] }, [[0, 9, 0, 14]]), U(21, 1, { z: [16, 24], left: 1 })], { sh: [60] }],
+    ['Face à face', [D(28, 12, [24, 31], [[0, -14, 0, 12], { z: [12, 18] }, [0, 14, 0, 14]]), hole(20, 2), P(10, 2, [9, 13]), U(17, 1, { z: [15, 20], left: 1 })], { sh: [62] }],
+  ] },
+  { t: 'Mauvaise foi', d: 'Tout ce qui précède, mélangé, sans excuses.', c: ['#f0503c', '#2b0a10', '#ffe36e'], l: [
+    ['On récapitule', [P(7, 2, [6.4, 10]), U(12, 2, [10.6, 14.4]), I(16, 5, 5, 8), hole(18, 2), D(28, 12, [24.5, 31], [[0, -5, 0, 8]]), P(24, 1, { z: [22, 25.4], T: 1 })]],
+    ['Panne de courant', [hole(9, 2), S(14, 12, 1, 'u'), U(17, 2, [15.6, 19]), P(23, 2, [22.4, 26])], { dark: 1 }],
+    ['Rien à voir ici', [HB(8, 11, 3), hole(11, 2), HB(18, 11, 2), P(20, 2, [18.4, 23]), U(25, 1, [23.6, 27])]],
+    ['Gravité négociable', [GZ(10, 5, 1, 8), S(12, 12, 7, 'u'), GZ(20, 5, 1, 8), DP(16, 2, [13, 18]), P(22, 2, [20.5, 25])]],
+    ['Ressort et regrets', [K(16, 6), SP(12, 12, 13, { tr: { key: 1 }, m: [[0, 0, 1, 5]] }), B(15, 9, 3, 1), S(16, 4, 2, 'd', { key: 1 }, [[30, 0, 1, 6]]), P(20, 3, { z: [17, 24], key: 1 }), I(24, 5, 3, 8, { key: 1 }, [[0, 'on']], { off: 1 })]],
+    ['Ombre portée', [I(14, 5, 6, 8), hole(9, 2), U(20, 2, [18, 23]), D(28, 12, [25, 31], [[0, -23, 0, 14]])], { sh: [75] }],
+    ['Portail de complaisance', [B(12, 5, 1, 8), PO('a', 'b', 9, 12, { to2: 'c', tr: { z: [6, 11], air: 1 } }), PO('b', '', 15, 12), PO('c', '', 22, 12), S(16, 12, 5, 'u', null, null), U(14, 3, [14, 17], 14), P(24, 2, [23.6, 27])]],
+    ['Tout va très vite', [B(-6, 5, 7, 8, [4, 31], [[0, 28, 0, 3.3]], { nc: 1 }), S(1, 5, 8, 'r', [4, 31], [[0, 28, 0, 3.3]]), P(8, 2, [7.4, 11]), DN(13, 2, [11, 15], 16), S(17, 12, 1, 'u', { z: [14, 18], air: 1 }, [[0, 1, 0, 5]]), P(22, 3, [21.4, 25.4])], { dark: 1 }],
+    ['Presque fini', [K(27, 12), FD(29, 12, { key: 1 }, [[0, -26, 0, 5]]), D(2, 12, { z: [1, 9], key: 1 }, [[0, 0, -4, 6]]), B(1, 9, 3, 1), B(5, 11, 2, 1), P(18, 3, { z: [16, 22], key: 1 }), I(9, 5, 5, 8, { key: 1 }, [[0, 'on']], { off: 1 }), hole(11, 1)], { s: [5, 12] }],
+    ['Sortie définitive', [P(6, 2, [5.4, 9]), S(11, 12, 1, 'u', { z: [8, 12], air: 1 }, [[0, 1, 0, 5]]), GZ(15, 5, 1, 8), S(16, 12, 4, 'u'), DP(18, 1, [15.6, 19]), GZ(21, 5, 1, 8), D(28, 12, [24.5, 31], [[0, -25, 0, 14], { z: [1, 8] }, [0, 25, 0, 16]]), P(24, 2, { z: [22, 27], left: 1 }), U(10, 1, { z: [8, 12.6], left: 1 })]],
+  ] },
+  { t: 'Tapis roulants', d: 'Le sol avance. Pas toujours dans le bon sens.', c: ['#b9d4ff', '#14275e', '#ff6b2c'], l: [
+    ['Laissez-vous porter', [BE(8, 10, 2.4), hole(18, 2), U(22, 2, [20.4, 25])]],
+    ['À contresens', [BE(8, 10, -2.2), S(12, 12, 1, 'u'), P(20, 2, [19, 23])]],
+    ['Il change d\'avis', [hole(5, 2), BE(7, 9, 2.4, [11, 17], -2.4), hole(16, 2), U(20, 2, [18.6, 23])]],
+    ['Bagages en soute', [BE(6, 16, -1.8), SAW(29, 12.6, 18, [8, 31], [[0, -30, 0, 3]]), SAW(29, 12.6, 18, [8, 31], [[110, -30, 0, 3]]), hole(23, 2)]],
+    ['Trois vitesses', [carve(6, 13, 18, 5), B(8, 13, 4, 1), BE(8, 4, 2.2), B(14, 13, 4, 1), BE(14, 4, -2.2), B(20, 13, 3, 1), BE(20, 3, 2, [19, 24], -2)]],
+    ['Contrôle des bagages', [BE(7, 16, -1.5), CR(11, 3, [10, 14.4]), CR(18, 3, [17, 21], 6)]],
+    ['Vol annulé', [D(28, 12, [25, 31], [[0, -26, 0, 14]]), BE(15, 9, 0, [25, 31], 2.2), P(11, 2, { z: [9, 14], left: 1 }), U(6, 1, { z: [5, 9], left: 1 })]],
+    ['Arrivées et départs', [fill(1, 9, 27, 1), D(2, 12), BE(6, 16, -2.2, null, 0, 9), S(14, 9, 1, 'u', [12, 16, 5, 9], [[0, 0, -1, 6]]), BE(5, 18, 2), U(12, 2, [10, 16, 10, 13], 4)], { s: [2, 8] }],
+    ['Consigne', [K(26, 12), D(3, 12), BE(12, 11, 0, { key: 1 }, 2.4), U(16, 1, { z: [14, 19], key: 1 }), P(9, 2, { z: [7, 12], key: 1 })], { s: [6, 12] }],
+    ['Dernier embarquement', [BE(5, 6, 2.4, [8, 12], -2), hole(11, 2), BE(14, 7, -2), DN(17, 2, [15, 19]), P(22, 2, [21.4, 24.4]), D(28, 12, [25, 31], [[0, 0, -7, 8], { T: 420 }, [0, 0, 7, 8]])]],
+  ] },
+  { t: 'Un saut sur deux', d: 'Chaque saut fait apparaître et disparaître les blocs.', c: ['#e2bdf7', '#35104a', '#00a88c'], l: [
+    ['Compter jusqu\'à deux', [hole(12, 6), TB(2, 12, 13, 6, 1), P(22, 2, [21, 25])]],
+    ['Pair ou impair', [hole(8, 5), TB(1, 8, 13, 5, 1), U(15, 1, [13.6, 17]), hole(20, 5), TB(1, 20, 13, 5, 1)]],
+    ['Murs polis', [TB(1, 10, 5, 1, 8), TB(2, 16, 5, 1, 8), U(20, 2, [18, 23])]],
+    ['À cloche-pied', [carve(6, 13, 18, 5), TB(2, 8, 13, 3, 1), TB(1, 13, 13, 3, 1), TB(2, 18, 13, 4, 1), S(20, 12, 1, 'u', [17.6, 22], [[0, 'on'], [50, 'off']], { off: 1 })]],
+    ['Pics alternés', [TS(1, 9, 4), TS(2, 15, 4), TS(1, 21, 3), P(25, 2, [24.2, 28])]],
+    ['Porte à éclipses', [hole(12, 2), P(18, 2, [17, 21]), TB(1, 25, 5, 1, 8)]],
+    ['Ne sautez surtout pas', [TB(2, 7, 11, 8, 2), DN(12, 2, [7, 14], 12), hole(18, 2), U(23, 1, [21.4, 25])]],
+    ['Monnaie d\'échange', [K(15, 9), hole(8, 2), TB(2, 13, 11, 3, 1), TB(1, 24, 5, 1, 8), P(19, 2, { z: [18, 22], key: 1 })]],
+    ['L\'ombre compte aussi', [hole(9, 5), TB(2, 9, 13, 5, 1), hole(18, 5), TB(1, 18, 13, 5, 1), U(26, 1, [24, 27])], { sh: [60] }],
+    ['Vraiment la dernière', [hole(7, 5), TB(2, 7, 13, 5, 1), TS(2, 14, 2), I(17, 5, 5, 8), hole(19, 2), D(28, 12, [25, 31], [[0, -25, 0, 14]]), P(24, 1, { z: [22.6, 26], left: 1 }), U(12, 1, { z: [11, 15], left: 1 })]],
+  ] },
+];
+
+// ---------------------------------------------------------------- pièces
+// Deux par niveau (centre en pixels), placées par le robot : toujours ramassables ensemble avant la porte.
+const COINS = [
+  [[400,331],[729,315]],[[390,312],[166,378]],[[177,331],[632,315]],[[562,378],[193,315]],[[465,312],[166,378]],[[231,312],[383,314]],[[777,312],[166,378]],[[166,258],[318,258]],[[663,313],[166,378]],[[192,312],[344,313]],
+  [[156,331],[601,315]],[[147,315],[809,315]],[[704,331],[365,315]],[[339,331],[535,378]],[[240,331],[778,315]],[[587,331],[227,315]],[[192,312],[328,378]],[[350,331],[143,315]],[[561,263],[125,271]],[[582,331],[202,378]],
+  [[587,331],[898,378]],[[689,270],[192,315]],[[363,378],[147,315]],[[347,315],[921,378]],[[791,451],[194,195]],[[302,315],[536,331]],[[349,331],[652,318]],[[361,306],[44,271]],[[393,315],[921,378]],[[600,337],[886,315]],
+  [[272,162],[710,162]],[[435,338],[46,190]],[[200,168],[760,162]],[[60,222],[694,162]],[[39,231],[566,162]],[[79,168],[259,312]],[[317,360],[39,168]],[[347,378],[83,162]],[[188,162],[143,308]],[[553,252],[49,162]],
+  [[280,378],[710,315]],[[301,325],[738,312]],[[506,331],[179,315]],[[299,312],[443,355]],[[487,331],[821,315]],[[425,312],[166,378]],[[250,312],[401,345]],[[440,400],[286,255]],[[406,315],[921,331]],[[267,312],[416,348]],
+  [[488,162],[166,378]],[[431,175],[176,315]],[[439,198],[166,378]],[[551,263],[166,378]],[[327,273],[166,378]],[[627,72],[136,302]],[[678,322],[209,323]],[[203,183],[314,377]],[[549,355],[887,331]],[[553,192],[166,378]],
+  [[611,315],[401,315]],[[99,173],[428,315]],[[529,378],[210,315]],[[420,407],[609,315]],[[651,378],[279,331]],[[229,331],[430,331]],[[582,258],[308,378]],[[435,198],[166,378]],[[550,327],[324,315]],[[260,331],[855,331]],
+  [[603,315],[159,315]],[[178,331],[921,378]],[[615,378],[339,315]],[[238,378],[42,211]],[[243,315],[921,327]],[[579,318],[357,225]],[[270,312],[406,378]],[[312,331],[921,331]],[[216,211],[920,354]],[[290,368],[90,271]],
+  [[318,331],[634,331]],[[784,378],[206,315]],[[235,331],[609,378]],[[621,331],[913,378]],[[235,211],[914,378]],[[237,315],[864,331]],[[217,315],[661,315]],[[99,312],[330,327]],[[894,317],[633,315]],[[348,312],[166,378]],
+  [[387,312],[166,378]],[[309,312],[166,378]],[[311,271],[516,256]],[[316,209],[69,162]],[[398,202],[506,378]],[[231,312],[373,362]],[[338,331],[603,331]],[[270,312],[406,378]],[[580,331],[917,331]],[[514,291],[823,162]],
+  [[528,331],[247,315]],[[773,331],[161,315]],[[192,312],[343,320]],[[280,315],[558,378]],[[231,312],[366,378]],[[441,331],[149,315]],[[669,331],[909,378]],[[348,258],[876,195]],[[560,331],[910,315]],[[558,378],[913,378]],
+  [[387,312],[166,378]],[[465,312],[166,378]],[[173,331],[419,315]],[[231,312],[383,314]],[[662,378],[209,315]],[[582,312],[166,378]],[[187,271],[468,255]],[[504,252],[143,317]],[[270,312],[406,378]],[[231,312],[367,378]],
+];
+
+// ---------------------------------------------------------------- musique
+// Composée en code : une boucle de 16 mesures par étage, même forme, autre gamme, autre humeur.
+const SCALE = { min: [0, 2, 3, 5, 7, 8, 11], dor: [0, 2, 3, 5, 7, 9, 10], phr: [0, 1, 4, 5, 7, 8, 10], lyd: [0, 2, 4, 6, 7, 9, 11], maj: [0, 2, 4, 5, 7, 9, 11] };
+const TRACKS = [ // tempo, fondamentale midi, gamme, accords (degrés), timbre du chant
+  [104, 45, 'min', [0, 5, 3, 4], 'square'], [116, 43, 'dor', [0, 3, 0, 4], 'triangle'], [124, 48, 'maj', [0, 5, 1, 4], 'square'], [92, 41, 'lyd', [0, 1, 0, 4], 'sine'],
+  [112, 46, 'phr', [0, 1, 0, 6], 'square'], [132, 48, 'dor', [0, 2, 3, 4], 'triangle'], [100, 44, 'lyd', [0, 4, 1, 5], 'triangle'], [108, 45, 'phr', [0, 3, 1, 0], 'sawtooth'],
+  [84, 40, 'min', [0, 3, 5, 4], 'sine'], [140, 43, 'min', [0, 5, 1, 4], 'sawtooth'], [126, 47, 'maj', [0, 3, 1, 4], 'square'], [118, 42, 'dor', [0, 6, 3, 4], 'triangle'],
+  [96, 48, 'min', [0, 3, 4, 0], 'triangle'], // menu
+];
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const trackCache = {};
+function track(n) {
+  if (trackCache[n]) return trackCache[n];
+  const [bpm, root, sc, prog, lead] = TRACKS[n]; let seed = 97 + n * 331; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const deg = d => root + SCALE[sc][((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
+  const rhythm = () => { const r = Array(16).fill(0); let k = rnd() < 0.35 ? 2 : 0; while (k < 15) { r[k] = 1; k += [2, 2, 3, 3, 4][rnd() * 5 | 0]; } return r; };
+  const phrase = r => { let p = [0, 2, 4][rnd() * 3 | 0]; return r.map((on, k) => { if (!on) return null; p = k % 8 === 0 ? [0, 2, 4, 7][rnd() * 4 | 0] : Math.max(-2, Math.min(9, p + [-2, -1, -1, 1, 1, 2][rnd() * 6 | 0])); return p; }); };
+  const ra = rhythm(), a = phrase(ra), b = phrase(ra), c = phrase(rhythm());
+  return trackCache[n] = { bpm, prog, lead, deg, mel: [a, b, a, c], alt: [c, b, c, a], dur: 60 / bpm / 4 };
+}
+let noiseBuf = null;
+function musicStep(ctx, out, n, k, t) { // joue la double croche k (0 à 255) à l'instant t
+  const m = track(n), bar = k >> 4, q = k & 15, ch = m.prog[bar & 3], sect = bar >> 2; // 4 sections de 4 mesures
+  const at = t + (q & 1 ? m.dur * 0.16 : 0); // léger balancement
+  const v = (f, d, type, vol, f2) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + d); g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(vol, at + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, at + d); o.connect(g).connect(out); o.start(at); o.stop(at + d + 0.02); };
+  const hiss = (d, vol, fr) => { if (!noiseBuf || noiseBuf.sampleRate !== ctx.sampleRate) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.3, ctx.sampleRate); const x = noiseBuf.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = fr; g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.0001, at + d); s.connect(f).connect(g).connect(out); s.start(at); s.stop(at + d); };
+  // basse
+  if (q % 4 === 0 || q === 14 || (q === 7 && sect)) v(hz(m.deg(ch + (q === 8 ? 4 : q === 14 ? 2 : 0)) - 12), m.dur * 2.4, 'triangle', 0.3);
+  // accords à contretemps
+  if (q % 8 === 4 || (sect > 1 && q === 10)) for (const d of [0, 2, 4]) v(hz(m.deg(ch + d) + 12), m.dur * 1.5, 'square', 0.035);
+  // chant : absent la première mesure sur deux de la section 1, puis thème, puis variation
+  const line = sect === 2 ? m.alt[bar & 3] : m.mel[bar & 3];
+  if (line[q] !== null && !(sect === 0 && bar < 2)) v(hz(m.deg(ch + line[q]) + 24), m.dur * 2.2, m.lead, m.lead === 'sine' || m.lead === 'triangle' ? 0.17 : 0.06);
+  if (sect === 3 && q % 4 === 2) v(hz(m.deg(ch + [0, 2, 4, 2][q >> 2]) + 36), m.dur * 1.4, 'sine', 0.05);
+  // batterie
+  if (q === 0 || q === 8 || (q === 10 && bar & 1)) v(130, 0.16, 'sine', 0.42, 42);
+  if (q === 4 || q === 12) hiss(0.11, 0.1, 1800);
+  if (q % 2 === 0 && sect) hiss(0.035, 0.045, 7000);
+  if (bar % 4 === 3 && q > 12) hiss(0.05, 0.06, 2500);
+}
+
+// ---------------------------------------------------------------- tenues
+// Repère : pieds en (0,0), corps de (-9,-22) à (9,-5), couvre-chef dessiné autour de (0,0) posé sur la tête.
+const poly = (g, pts, f, l) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = f; g.fill(); if (l) { g.strokeStyle = l; g.lineWidth = 1.8; g.lineJoin = 'round'; g.stroke(); } };
+const disc = (g, x, y, r, f, l) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = f; g.fill(); if (l) { g.strokeStyle = l; g.lineWidth = 1.8; g.stroke(); } };
+const SKINS = [
+  { id: 'ouvrier', n: 'Ouvrier', p: 0, hat: (g, l) => { g.fillStyle = '#ffc91f'; g.strokeStyle = l; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-12, 5); g.quadraticCurveTo(-10, -8, 0, -8); g.quadraticCurveTo(10, -8, 12, 5); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ffeaa0'; g.fillRect(-2, -7, 4, 10); } },
+  { id: 'lutin', n: 'Lutin', p: 5, b: '#2f9e4f', hat: (g, l) => { poly(g, [[-10, 3], [-3, -12], [9, -9], [10, 3]], '#e0312f', l); disc(g, 10, -9, 3.5, '#fff', l); g.fillStyle = '#fff'; g.strokeStyle = l; g.lineWidth = 1.8; g.beginPath(); g.roundRect(-11, 0, 22, 5, 2.5); g.fill(); g.stroke(); } },
+  { id: 'cactus', n: 'Cactus', p: 6, b: '#4fae57', fx: g => { g.strokeStyle = '#2c7338'; g.lineWidth = 1.3; g.beginPath(); for (const x of [-5, 0, 5]) { g.moveTo(x, -10); g.lineTo(x, -6); } g.stroke(); }, hat: (g, l) => { for (const [x, y] of [[-4, -3], [4, -3], [0, -7], [0, 0]]) disc(g, x, y, 3.4, '#ff7fb0', l); disc(g, 0, -3, 2.6, '#ffe36e'); } },
+  { id: 'toast', n: 'Tartine', p: 8, b: '#e9b872', fx: g => { g.fillStyle = '#fff2b0'; g.fillRect(-5, -10, 6, 4); }, hat: (g, l) => { g.fillStyle = '#b06a2c'; g.strokeStyle = l; g.lineWidth = 1.8; g.beginPath(); g.roundRect(-11, -5, 22, 9, 4.5); g.fill(); g.stroke(); } },
+  { id: 'pasteque', n: 'Pastèque', p: 10, b: '#ef4a5a', fx: g => { g.fillStyle = '#2f8f45'; g.fillRect(-9, -9, 18, 4); g.fillStyle = '#eaf7d0'; g.fillRect(-9, -10.5, 18, 1.8); }, hat: (g, l) => { poly(g, [[-1.5, 3], [-2, -6], [2, -7], [1.5, 3]], '#7a5230', l); poly(g, [[1, -3], [10, -8], [9, 0]], '#4fae57', l); } },
+  { id: 'fantome', n: 'Fantôme', p: 12, b: '#ffffff', e: '#2b1a40', pu: '#fff', fx: g => { g.fillStyle = '#fff'; for (const x of [-6, 0, 6]) { g.beginPath(); g.arc(x, -5, 3, 0, 7); g.fill(); } }, hat: (g, l) => { g.strokeStyle = l; g.lineWidth = 4; g.beginPath(); g.ellipse(0, -7, 8, 2.6, 0, 0, 7); g.stroke(); g.strokeStyle = '#ffe36e'; g.lineWidth = 2; g.stroke(); } },
+  { id: 'ninja', n: 'Ninja', p: 14, b: '#23232e', fx: g => { g.fillStyle = '#c99b78'; g.fillRect(-8, -17.5, 17, 7); }, hat: (g, l) => { poly(g, [[-9, 1], [-18, -3], [-16, 2], [-19, 6], [-9, 4]], '#e0312f', l); g.fillStyle = '#e0312f'; g.strokeStyle = l; g.lineWidth = 1.5; g.fillRect(-10, 0, 20, 4.5); g.strokeRect(-10, 0, 20, 4.5); } },
+  { id: 'robot', n: 'Robot', p: 16, b: '#9fb2c4', e: '#0f2f3d', pu: '#54f0e0', fx: g => { g.fillStyle = '#5f7488'; g.fillRect(-6, -9.5, 12, 3); }, hat: (g, l) => { g.strokeStyle = l; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, 2); g.lineTo(0, -7); g.stroke(); disc(g, 0, -9, 3.6, '#ff5a3c', l); g.fillStyle = '#5f7488'; g.fillRect(-6, 0, 12, 3); } },
+  { id: 'pingouin', n: 'Pingouin', p: 18, b: '#1d2b45', fx: (g, f) => { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-5, -11, 11, 6, 3); g.fill(); poly(g, [[f * 3, -12], [f * 12, -10], [f * 3, -8]], '#ff9a2e'); }, hat: (g, l) => { g.fillStyle = '#35a7e0'; g.strokeStyle = l; g.lineWidth = 1.8; g.beginPath(); g.moveTo(-10, 3); g.quadraticCurveTo(-9, -8, 0, -8); g.quadraticCurveTo(9, -8, 10, 3); g.closePath(); g.fill(); g.stroke(); disc(g, 0, -9, 3, '#fff', l); } },
+  { id: 'magicien', n: 'Magicien', p: 20, b: '#6b3fa8', fx: g => { poly(g, [[-5, -8], [0, -6.5], [-5, -5]], '#ffe36e'); poly(g, [[5, -8], [0, -6.5], [5, -5]], '#ffe36e'); }, hat: (g, l) => { g.fillStyle = '#1f1530'; g.strokeStyle = l; g.lineWidth = 1.8; g.fillRect(-7, -13, 14, 15); g.strokeRect(-7, -13, 14, 15); g.fillStyle = '#e0312f'; g.fillRect(-7, -3, 14, 3.5); g.fillStyle = '#1f1530'; g.beginPath(); g.roundRect(-12, 1, 24, 4, 2); g.fill(); g.stroke(); } },
+  { id: 'astronaute', n: 'Astronaute', p: 22, b: '#eef2f7', fx: g => { g.fillStyle = '#ff7a2e'; g.fillRect(-4, -9, 3, 3); g.fillStyle = '#35a7e0'; g.fillRect(1, -9, 3, 3); }, hat: (g, l) => { g.fillStyle = '#bfe8ff'; g.globalAlpha *= 0.2; g.beginPath(); g.arc(0, 6, 14, 0, 7); g.fill(); g.globalAlpha /= 0.2; g.strokeStyle = l; g.lineWidth = 2; g.stroke(); g.strokeStyle = '#fff'; g.beginPath(); g.arc(0, 6, 10.5, 3.6, 4.6); g.stroke(); } },
+  { id: 'diablotin', n: 'Diablotin', p: 25, b: '#d42a35', e: '#ffe36e', fx: (g, f) => { g.strokeStyle = '#d42a35'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-f * 8, -8); g.quadraticCurveTo(-f * 17, -6, -f * 15, -14); g.stroke(); poly(g, [[-f * 18, -13], [-f * 15, -19], [-f * 12, -13]], '#d42a35'); }, hat: (g, l) => { poly(g, [[-9, 3], [-11, -8], [-3, 1]], '#fff1d0', l); poly(g, [[9, 3], [11, -8], [3, 1]], '#fff1d0', l); } },
+  { id: 'porte', n: 'La porte', p: 28, b: '#ffe36e', fx: (g, f) => { g.fillStyle = '#c99a1c'; g.fillRect(-6, -9.5, 12, 3); disc(g, -f * 6, -13, 1.6, '#3a1020'); }, hat: (g, l) => { g.fillStyle = '#ffe36e'; g.strokeStyle = l; g.lineWidth = 2; g.fillRect(-9, -8, 18, 11); g.strokeRect(-9, -8, 18, 11); g.fillStyle = '#c99a1c'; g.fillRect(-6, -5, 12, 5); } },
+  { id: 'roi', n: 'Roi des chutes', p: 30, b: '#f0a81c', fx: g => { g.fillStyle = '#c0283a'; g.fillRect(-9, -9, 18, 4); g.fillStyle = '#fff'; g.fillRect(-9, -10.5, 18, 2); }, hat: (g, l) => { poly(g, [[-10, 3], [-11, -9], [-5, -3], [0, -11], [5, -3], [11, -9], [10, 3]], '#ffd93b', l); disc(g, 0, -1, 1.9, '#e8385d'); disc(g, -6, 0, 1.4, '#35a7e0'); disc(g, 6, 0, 1.4, '#35a7e0'); } },
+  { id: 'or', n: 'Casque d\'or', p: 0, need: 1, b: '#ffd23a', fx: g => { g.fillStyle = '#fff3b8'; g.fillRect(-9, -9, 18, 3); }, hat: (g, l) => { g.fillStyle = '#ffb800'; g.strokeStyle = l; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-12, 5); g.quadraticCurveTo(-10, -8, 0, -8); g.quadraticCurveTo(10, -8, 12, 5); g.closePath(); g.fill(); g.stroke(); poly(g, [[0, -7], [1.5, -3], [5, -3], [2, -0.5], [3.300, 3], [0, 1], [-3.300, 3], [-2, -0.500], [-5, -3], [-1.500, -3]], '#fff'); } },
+];
+
+// ---------------------------------------------------------------- succès
+// v(q) renvoie l'avancement ; le succès tombe quand v >= n. r = pièces offertes. f = famille (icône).
+const ACH = [
+  { id: 'salle1', f: 'porte', t: 'Une de moins', d: 'Sortir d\'une salle.', n: 1, r: 1, v: q => q.rooms },
+  { id: 'etage1', f: 'porte', t: 'Palier franchi', d: 'Terminer les 10 salles d\'un étage.', n: 1, r: 2, v: q => q.floors },
+  { id: 'salle60', f: 'porte', t: 'À mi-cave', d: 'Sortir de 60 salles.', n: 60, r: 3, v: q => q.rooms },
+  { id: 'etage6', f: 'porte', t: 'Locataire régulier', d: 'Terminer 6 étages.', n: 6, r: 3, v: q => q.floors },
+  { id: 'etage12', f: 'porte', t: 'Bail résilié', d: 'Terminer les 12 étages.', n: 12, r: 10, v: q => q.floors },
+  { id: 'net1', f: 'etoile', t: 'Suspect', d: 'Sortir d\'une salle sans chuter.', n: 1, r: 1, v: q => q.clean },
+  { id: 'net25', f: 'etoile', t: 'Il a lu les plans', d: 'Réussir 25 salles différentes sans chuter.', n: 25, r: 4, v: q => q.clean },
+  { id: 'suite5', f: 'etoile', t: 'En confiance', d: 'Enchaîner 5 salles sans une seule chute.', n: 5, r: 3, v: q => q.st.best || 0 },
+  { id: 'suite10', f: 'etoile', t: 'Architecte des lieux', d: 'Enchaîner 10 salles sans une seule chute.', n: 10, r: 5, v: q => q.st.best || 0 },
+  { id: 'netetage', f: 'etoile', t: 'Étage témoin', d: 'Réussir les 10 salles d\'un même étage sans chuter, en plusieurs fois si besoin.', n: 1, r: 5, v: q => q.cleanFloors },
+  { id: 'vite', f: 'chrono', t: 'Courant d\'air', d: 'Sortir d\'une salle en moins de 2 secondes.', n: 1, r: 2, v: q => q.st.fast || 0 },
+  { id: 'sauts', f: 'chrono', t: 'Genoux solides', d: 'Sauter 1 000 fois.', n: 1000, r: 3, v: q => q.st.jumps || 0 },
+  { id: 'pause', f: 'chrono', t: 'Pause syndicale', d: 'Survivre 30 secondes sans toucher à rien.', n: 1, r: 2, v: q => q.st.idle || 0 },
+  { id: 'chute1', f: 'casque', t: 'Accident du travail', d: 'Chuter pour la première fois.', n: 1, r: 1, v: q => q.dead },
+  { id: 'chute100', f: 'casque', t: 'Abonné', d: 'Chuter 100 fois.', n: 100, r: 2, v: q => q.dead },
+  { id: 'chute500', f: 'casque', t: 'Pilier de l\'infirmerie', d: 'Chuter 500 fois.', n: 500, r: 4, v: q => q.dead },
+  { id: 'causes', f: 'casque', t: 'Rapport complet', d: 'Périr de 6 façons : vide, pics, scie, écrasement, ombre, fausse porte.', n: 6, r: 4, v: q => Object.keys(q.st.by || {}).length },
+  { id: 'pics50', f: 'casque', t: 'Brochette', d: 'Finir 50 fois sur des pics.', n: 50, r: 2, v: q => (q.st.by || {}).pic || 0 },
+  { id: 'plat10', f: 'casque', t: 'Format paysage', d: 'Se faire écraser 10 fois.', n: 10, r: 2, v: q => (q.st.by || {}).ecrase || 0 },
+  { id: 'ombre10', f: 'casque', t: 'Pire ennemi', d: 'Se faire rattraper 10 fois par son ombre.', n: 10, r: 2, v: q => (q.st.by || {}).ombre || 0 },
+  { id: 'fporte', f: 'casque', t: 'Trop confiant', d: 'Entrer dans une fausse porte.', n: 1, r: 1, v: q => (q.st.by || {}).porte || 0 },
+  { id: 'eclair', f: 'casque', t: 'À peine arrivé', d: 'Chuter moins d\'une seconde après le départ.', n: 1, r: 2, v: q => q.st.quick || 0 },
+  { id: 'presque', f: 'casque', t: 'Si près du but', d: 'Chuter à deux pas de la vraie porte.', n: 1, r: 2, v: q => q.st.near || 0 },
+  { id: 'tetu', f: 'casque', t: 'Têtu', d: 'Sortir d\'une salle après 25 chutes ou plus.', n: 1, r: 4, v: q => q.st.stubborn || 0 },
+  { id: 'piece1', f: 'piece', t: 'Petite monnaie', d: 'Rapporter une pièce.', n: 1, r: 1, v: q => q.coins },
+  { id: 'piece60', f: 'piece', t: 'Caisse de chantier', d: 'Rapporter 60 pièces.', n: 60, r: 3, v: q => q.coins },
+  { id: 'piece240', f: 'piece', t: 'Budget dépassé', d: 'Rapporter les 240 pièces.', n: 240, r: 10, v: q => q.coins },
+  { id: 'tenue1', f: 'cintre', t: 'Nouvelle tenue', d: 'Acheter une tenue au vestiaire.', n: 1, r: 1, v: q => q.own },
+  { id: 'tenue13', f: 'cintre', t: 'Garde-robe complète', d: 'Acheter les 13 tenues.', n: 13, r: 5, v: q => q.own },
+  { id: 'passe', f: 'porte', t: 'On ne juge pas', d: 'Passer un niveau.', n: 1, r: 1, v: q => q.st.skip || 0 },
+];
+const GOLD_NEED = 20; // succès nécessaires pour la tenue en or
+const ICON = {
+  porte: '<path d="M9 28V6h14v22M5 28h22"/><path d="M19 17v1"/>', etoile: '<path d="M16 5l3.4 7.4 8 .9-6 5.4 1.700 8L16 22.600 8.900 26.700l1.700-8-6-5.400 8-.900z"/>',
+  chrono: '<circle cx="16" cy="18" r="10"/><path d="M16 12v6l4 3M13 4h6"/>', casque: '<path d="M4 23c0-9 5-14 12-14s12 5 12 14zM16 9v7M12 28h8"/>',
+  piece: '<circle cx="16" cy="16" r="11"/><path d="M16 11v10"/>', cintre: '<path d="M16 13L4 23h24L16 13c0-3 4-2 4-6a4 4 0 0 0-8 0"/>',
+};
+const icon = f => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[f]}</svg>`;
+
+// ---------------------------------------------------------------- jeu
+{
+const $ = id => document.getElementById(id), W = COLS * T, H = ROWS * T, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HATCOL = '#ffc91f';
+const TOTAL = CHAPTERS.length * 10, cv = $('cv'), cg = cv.getContext('2d');
+let g = cg;
+
+// --- progression (gardée dans ce navigateur)
+let save = { ok: {}, dead: 0, cur: 0, mute: false, nomus: false, co: {}, own: ['ouvrier'], skin: 'ouvrier', st: {}, ach: [] };
+try { save = { ...save, ...JSON.parse(localStorage.getItem('mauvaise-foi') || '{}') }; } catch (e) {}
+const store = () => { try { localStorage.setItem('mauvaise-foi', JSON.stringify(save)); } catch (e) {} };
+const isOpen = i => i % 10 === 0 || i - 1 in save.ok || i in save.ok; // ok[i] = morts sur le niveau, ou -1 si passé
+const bits2 = m => (m & 1) + (m >> 1 & 1);                                                     // co[i] = pièces prises (masque)
+const earned = () => Object.values(save.co).reduce((a, m) => a + bits2(m), 0);
+const bonus = () => ACH.reduce((a, k) => a + (save.ach.includes(k.id) ? k.r : 0), 0);
+const purse = () => earned() + bonus() - SKINS.reduce((a, k) => a + (save.own.includes(k.id) ? k.p : 0), 0);
+const skin = () => SKINS.find(k => k.id === save.skin) || SKINS[0];
+
+const SAY = {
+  chute: ['Le sol était pourtant marqué « sol ».', 'C\'était une dalle décorative.', 'Attention à la marche. Enfin, à son absence.', 'Le vide est conforme aux normes.', 'Vous avez trouvé le raccourci vers rien.'],
+  pic: ['Ces pics étaient là depuis toujours. Presque.', 'Il fallait lire le panneau. Il n\'y en a pas.', 'Un pic, ça pique.', 'Vous avez marché sur notre décoration.', 'On les avait rangés, promis.'],
+  scie: ['La maintenance était en cours.', 'Coupe franche.', 'Il fallait sauter. Ou pas.'],
+  ecrase: ['Le plafond voulait vous parler.', 'Hauteur sous plafond : variable.', 'Vous faites désormais partie des murs.'],
+  ombre: ['Vous vous êtes marché dessus.', 'Elle ne faisait que vous imiter.', 'Battu par vous-même.'],
+  porte: ['Ce n\'était pas cette porte.', 'Une porte trop accueillante, c\'est louche.', 'Sortie factice. La vraie boude.'],
+};
+const BRAVO = ['Un coup de chance.', 'La porte était fatiguée.', 'On fera mieux au suivant.', 'Ne vous habituez pas.', 'C\'était l\'échauffement.', 'Nous déposons une réclamation.'];
+const pick = a => a[Math.random() * a.length | 0];
+
+// --- succès
+const facts = () => {
+  const v = Object.values(save.ok), per = f => CHAPTERS.filter((c, k) => c.l.every((_, n) => f(save.ok[k * 10 + n]))).length;
+  return { st: save.st, rooms: v.filter(x => x >= 0).length, clean: v.filter(x => x === 0).length, floors: per(x => x >= 0), cleanFloors: per(x => x === 0), dead: save.dead, coins: earned(), own: save.own.filter(id => SKINS.some(k => k.id === id && k.p)).length };
+};
+const toasts = []; let toastOn = false;
+function nextToast() {
+  if (toastOn || !toasts.length) return; toastOn = true;
+  const [f, a, b] = toasts.shift(), t = $('toast'); $('ti').innerHTML = icon(f); $('ta').textContent = a; $('tb').textContent = b; t.classList.add('in');
+  if (ac) SND.succes(); setTimeout(() => { t.classList.remove('in'); setTimeout(() => { toastOn = false; nextToast(); }, 300); }, 3200);
+}
+function check(quiet) {
+  const q = facts(), got = ACH.filter(k => !save.ach.includes(k.id) && k.v(q) >= k.n); if (!got.length) return;
+  save.ach.push(...got.map(k => k.id));
+  const gold = save.ach.length >= GOLD_NEED && !save.own.includes('or'); if (gold) save.own.push('or');
+  store();
+  if (quiet && got.length > 1) toasts.push([got[0].f, got.length + ' succès déjà mérités', '+' + got.reduce((a, k) => a + k.r, 0) + ' pièces au vestiaire']);
+  else for (const k of got) toasts.push([k.f, k.t, k.d.replace(/\.$/, '') + ' : +' + k.r + (k.r > 1 ? ' pièces' : ' pièce')]);
+  if (gold) toasts.push(['casque', 'Casque d\'or', 'Tenue secrète débloquée au vestiaire']);
+  nextToast();
+}
+
+// --- son
+let ac = null;
+const tone = (f, f2, d, type = 'square', v = 0.05, at = 0) => {
+  if (!ac || save.mute) return;
+  const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d);
+};
+const SND = {
+  saut: () => tone(260, 520, 0.12), pose: () => tone(120, 70, 0.06, 'triangle', 0.08), piege: () => tone(90, 45, 0.16, 'sawtooth', 0.05),
+  grav: () => tone(620, 180, 0.18, 'triangle', 0.09), ressort: () => tone(180, 900, 0.2, 'triangle', 0.1), portail: () => tone(900, 300, 0.2, 'sine', 0.1),
+  piece: () => { tone(990, 990, 0.06, 'square', 0.04); tone(1480, 1480, 0.16, 'square', 0.04, 0.06); }, bascule: () => tone(420, 340, 0.05, 'square', 0.03),
+  succes: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.16, 'triangle', 0.09, i * 0.07)),
+  cle: () => { tone(700, 700, 0.08); tone(1050, 1050, 0.14, 'square', 0.05, 0.08); },
+  win: () => [392, 523, 659].forEach((f, i) => tone(f, f, 0.12, 'square', 0.045, i * 0.08)),
+  mort: () => { tone(300, 50, 0.35, 'sawtooth', 0.09); tone(80, 40, 0.25, 'square', 0.06); },
+};
+const wake = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); band(); } catch (e) {} };
+let bus = null, tune = 12, pos = 0, nextT = 0;
+function band() { // séquenceur : programme un quart de seconde d'avance
+  if (bus) return;
+  bus = ac.createGain(); const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; bus.gain.value = save.nomus ? 0 : 0.5; bus.connect(lp).connect(ac.destination);
+  nextT = ac.currentTime + 0.1;
+  setInterval(() => {
+    if (ac.state !== 'running' || save.nomus) { nextT = ac.currentTime + 0.1; return; }
+    if (nextT < ac.currentTime) nextT = ac.currentTime + 0.05;
+    while (nextT < ac.currentTime + 0.25) { musicStep(ac, bus, tune, pos, nextT); nextT += track(tune).dur; pos = (pos + 1) % 256; }
+  }, 60);
+}
+const setTune = n => { if (n !== tune) { tune = n; pos = 0; } };
+const vol = (v, d = 0.05) => { if (bus) bus.gain.setTargetAtTime(save.nomus ? 0 : v, ac.currentTime, d); };
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+
+// --- partie
+let idx = 0, L = null, s = null, here = 0, helmets = [], bits = [], after = 0, playing = false, lastEv = '', lastAt = 0, squash = 0, shake = 0, scale = 1, hatch = null, col = null;
+const inp = { l: false, r: false, j: false };
+
+function load(i) {
+  idx = i; const c = CHAPTERS[i / 10 | 0]; col = c.c;
+  L = buildLevel(c.l[i % 10]); L.coins = COINS[i]; setTune(i / 10 | 0); here = 0; helmets = []; save.cur = i; store();
+  const st = document.documentElement.style;
+  st.setProperty('--void', col[0]); st.setProperty('--mass', col[1]); st.setProperty('--acc', col[2]);
+  $('nm').textContent = (i / 10 + 1 | 0) + '.' + (i % 10 + 1) + '  ' + L.name;
+  $('msg').textContent = i === 0 && !matchMedia('(pointer:coarse)').matches ? 'Flèches ou Q et D pour courir, espace pour sauter, R pour recommencer.' : i % 10 ? '' : c.t + ' : ' + c.d.charAt(0).toLowerCase() + c.d.slice(1);
+  $('skip').hidden = true; $('end').hidden = true;
+  makeHatch(); reset();
+}
+let still = 0;
+function reset() { still = 0; s = newState(L); vol(0.5, 0.2); purseHud(); bits = []; after = 0; $('dc').textContent = here + (here > 1 ? ' chutes' : ' chute'); }
+function purseHud() { const m = L ? save.co[idx] || 0 : 0, n = bits2(m | (s ? s.c : 0)); $('cc').textContent = n + '/2'; $('cc').setAttribute('aria-label', n + ' pièces sur 2 dans ce niveau'); }
+function show(p) {
+  $('shop').hidden = true; $('succ').hidden = true;
+  playing = p; $('play').hidden = !p; $('menu').hidden = p; Object.assign(inp, { l: false, r: false, j: false });
+  if (p) { fit(); scrollTo(0, 0); } else { setTune(12); vol(0.42); drawMenu(); }
+}
+function die() {
+  SND.mort(); vol(0.12, 0.02); here++; save.dead++; after = 42;
+  const st = save.st, di = L.ents.findIndex(d => d.k === 'door'), e = s.e[di]; (st.by ||= {})[s.dead] = (st.by[s.dead] || 0) + 1; st.run = 0;
+  if (s.t < 60) st.quick = 1; if (Math.hypot(s.x + 9 - e.x - 15, s.y + 12 - e.y - 8) < 62) st.near = 1;
+  store(); check(); shake = calm ? 0 : 9;
+  $('dc').textContent = here + (here > 1 ? ' chutes' : ' chute');
+  $('msg').textContent = pick(SAY[s.dead] || SAY.chute); $('skip').hidden = here < 12;
+  const x = s.x + PW / 2, y = Math.max(20, Math.min(H - 10, s.y + 6));
+  if (s.dead !== 'chute') { helmets.push({ x, y, vx: (Math.random() - 0.5) * 5, vy: -5 * s.g, g: s.g, a: 0, rest: false }); if (helmets.length > 14) helmets.shift(); }
+  for (let k = 0; k < 14; k++) bits.push({ x, y: y + 8, vx: (Math.random() - 0.5) * 9, vy: (Math.random() - 0.7) * 9, r: 2 + Math.random() * 4, l: 40 });
+}
+function won() {
+  const old = save.ok[idx];
+  if (old === undefined || old < 0 || here < old) save.ok[idx] = here;
+  const had = save.co[idx] || 0, gain = bits2(s.c & ~had); if (s.c) save.co[idx] = had | s.c; purseHud();
+  const st = save.st; st.run = here ? 0 : (st.run || 0) + 1; st.best = Math.max(st.best || 0, st.run);
+  if (s.t < 120) st.fast = 1; if (here >= 25) st.stubborn = 1;
+  store(); check(); after = 48; $('msg').textContent = gain ? '+' + gain + (gain > 1 ? ' pièces.' : ' pièce.') + ' Vous en avez ' + purse() + '.' : here ? pick(BRAVO) : 'Du premier coup. Suspect.';
+}
+function nextLevel() {
+  if (idx + 1 < TOTAL) return load(idx + 1);
+  const n = Object.values(save.ok).filter(v => v >= 0).length;
+  setTune(12); $('et').textContent = n + ' salles sur ' + TOTAL + ' traversées, ' + save.dead + ' chutes et ' + earned() + ' pièces ramassées. La porte de l\'immeuble nie toute responsabilité.';
+  $('end').hidden = false; L = null; $('eb').focus();
+}
+function tick() {
+  if (!L) return;
+  if (s.dead || s.win) { if (--after <= 0) { if (s.win) return nextLevel(); reset(); } }
+  else {
+    step(L, s, inp);
+    if (s.ev.includes('saut') || (L.flip && s.ev.includes('grav'))) save.st.jumps = (save.st.jumps || 0) + 1;
+    if (inp.l || inp.r || inp.j) still = 0; else if (++still === 1800 && !save.st.idle) { save.st.idle = 1; check(); }
+    for (const e of s.ev) if (e !== lastEv || s.t - lastAt > 6 || s.t < lastAt) { SND[e]?.(); lastEv = e; lastAt = s.t; if (e === 'pose') squash = 6; if (e === 'piece') purseHud(); }
+    if (s.dead) die(); else if (s.win) won();
+  }
+  if (squash) squash--; if (shake) shake--;
+  for (const b of bits) { b.x += b.vx; b.y += b.vy; b.vy += 0.4; b.l--; }
+  bits = bits.filter(b => b.l > 0);
+  for (const h of helmets) if (!h.rest) {
+    h.vy += 0.4 * h.g; h.x += h.vx; h.y += h.vy; h.a += h.vx * 0.05;
+    const c = L.grid[(Math.floor(h.y / T + (h.g > 0 ? 0.2 : -0.2))) * COLS + Math.floor(h.x / T)];
+    if (c && h.vy * h.g > 0) { h.y = h.g > 0 ? Math.floor(h.y / T + 0.2) * T - 5 : Math.ceil(h.y / T - 0.2) * T + 5; h.vy *= -0.35; h.vx *= 0.6; if (Math.abs(h.vy) < 1) { h.rest = true; h.a = 0; } }
+    if (h.x < T + 6 || h.x > W - T - 6) h.vx *= -1;
+    if (h.y > H + 60 || h.y < -60) h.rest = true;
+  }
+}
+
+// --- dessin
+function fit() {
+  const b = $('box'), w = b.clientWidth, h = b.clientHeight; if (!w || !h) return;
+  const k = Math.min(w / W, h / H), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.style.width = W * k + 'px'; cv.style.height = H * k + 'px';
+  scale = Math.max(1, Math.min(2, Math.ceil(k * dpr))); // échelle entière : aucune couture visible entre les tuiles
+  cv.width = W * scale; cv.height = H * scale;
+}
+function makeHatch() { // poché de coupe : le même motif partout, pour ne trahir aucun piège
+  const c = document.createElement('canvas'); c.width = c.height = 30; const h = c.getContext('2d');
+  h.fillStyle = col[1]; h.fillRect(0, 0, 30, 30); h.strokeStyle = col[0]; h.globalAlpha = 0.09; h.lineWidth = 2;
+  h.beginPath(); for (const o of [-15, 0, 15, 30, 45]) { h.moveTo(o - 3, 33); h.lineTo(o + 33, -3); } h.stroke();
+  hatch = g.createPattern(c, 'repeat');
+}
+function spikes(d, e) {
+  g.fillStyle = col[2]; g.strokeStyle = col[1]; g.lineWidth = 2; g.lineJoin = 'round';
+  for (let i = 0; i < d.n; i++) for (let k = 0; k < 2; k++) {
+    const o = i * T + k * 15; g.beginPath();
+    if (d.dir === 'u') { g.moveTo(e.x + o, e.y + 30); g.lineTo(e.x + o + 7.5, e.y + 8); g.lineTo(e.x + o + 15, e.y + 30); }
+    else if (d.dir === 'd') { g.moveTo(e.x + o, e.y); g.lineTo(e.x + o + 7.5, e.y + 22); g.lineTo(e.x + o + 15, e.y); }
+    else if (d.dir === 'r') { g.moveTo(e.x, e.y + o); g.lineTo(e.x + 22, e.y + o + 7.5); g.lineTo(e.x, e.y + o + 15); }
+    else { g.moveTo(e.x + 30, e.y + o); g.lineTo(e.x + 8, e.y + o + 7.5); g.lineTo(e.x + 30, e.y + o + 15); }
+    g.closePath(); g.fill(); g.stroke();
+  }
+}
+function door(d, e, locked) {
+  const [x, y, w, h] = doorRect(d, e);
+  g.fillStyle = col[1]; g.fillRect(x - 3, y - 3, w + 6, h + 3);
+  g.fillStyle = col[2]; g.fillRect(x, y, w, h);
+  g.fillStyle = col[1]; g.globalAlpha = 0.18; g.fillRect(x + 5, y + 5, w - 10, 13); g.fillRect(x + 5, y + 23, w - 10, 16); g.globalAlpha = 1;
+  g.beginPath(); g.arc(x + w - 6, y + 21, 2.6, 0, 7); g.fill();
+  if (locked) { g.fillRect(x + 7, y + 19, 14, 12); g.strokeStyle = col[1]; g.lineWidth = 3; g.beginPath(); g.arc(x + 14, y + 19, 4.5, Math.PI, 0); g.stroke(); }
+}
+let look = null; // tenue forcée pour les vignettes de la boutique
+function helmet(x, y, a, gr) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(1, gr); (look || skin()).hat(g, col[1]); g.restore();
+}
+function guy(x, y, gr, face, walk, air, body, eye, hat) {
+  const sq = squash && hat ? squash * 0.02 : 0;
+  g.save(); g.translate(x + PW / 2, gr > 0 ? y + PH : y); g.scale(1 + sq, gr * (1 - sq));
+  const k = Math.sin(walk * 0.13) * 5, sk = hat ? look || skin() : null, own = sk && sk.b; if (own && !s?.inv) body = sk.b;
+  g.strokeStyle = own ? col[1] : body; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
+  if (air) { g.moveTo(-4, -8); g.lineTo(-7, -3); g.moveTo(4, -8); g.lineTo(6, -4); } else { g.moveTo(-4, -8); g.lineTo(-4 + k, -2); g.moveTo(4, -8); g.lineTo(4 - k, -2); }
+  g.stroke();
+  g.fillStyle = body; g.beginPath(); g.roundRect(-9, -22, 18, 17, 4); if (own) { g.strokeStyle = col[1]; g.lineWidth = 2.4; g.stroke(); } g.fill();
+  if (sk && sk.fx) sk.fx(g, face);
+  g.fillStyle = sk && sk.e || eye; g.beginPath(); g.arc(face * 1.5, -14, 3.2, 0, 7); g.arc(face * 7, -14, 2.8, 0, 7); g.fill();
+  g.fillStyle = hat ? sk.pu || '#111' : col[0]; g.beginPath(); g.arc(face * 2.6, -14, 1.5, 0, 7); g.arc(face * 7.8, -14, 1.3, 0, 7); g.fill();
+  if (hat) helmet(0, -22, 0, 1);
+  g.restore();
+}
+const PCOL = { a: 0, b: 0, a2: 0, c: 1, d: 1, e: 2, f: 2 };
+function draw() {
+  if (!L) return;
+  g.setTransform(scale, 0, 0, scale, 0, 0);
+  if (shake) g.translate(Math.round((Math.random() - 0.5) * shake), Math.round((Math.random() - 0.5) * shake)); // pixels entiers : pas de couture
+  const now = s.t; g = cg;
+  g.fillStyle = col[1]; g.fillRect(-20, -20, W + 40, H + 40); g.fillStyle = col[0]; g.fillRect(0, 0, W, H);
+  g.fillStyle = col[1]; g.globalAlpha = 0.07; g.font = '210px "Bowlby One",Impact,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText((idx / 10 + 1 | 0) + '.' + (idx % 10 + 1), W / 2, 9.2 * T); g.globalAlpha = 1;
+  const each = f => L.ents.forEach((d, i) => { if (s.e[i].on) f(d, s.e[i], i); });
+
+  each((d, e) => {
+    if (d.k === 'inv') {
+      const w = d.w * T, h = d.h * T; g.save(); g.beginPath(); g.rect(e.x, e.y, w, h); g.clip();
+      g.globalAlpha = 0.22; g.fillStyle = col[2]; g.fillRect(e.x, e.y, w, h);
+      g.globalAlpha = 0.4; g.strokeStyle = col[2]; g.lineWidth = 3; g.beginPath(); for (let o = -h; o < w; o += 22) { g.moveTo(e.x + o, e.y); g.lineTo(e.x + o + h, e.y + h); } g.stroke();
+      g.globalAlpha = 1; g.strokeStyle = col[1]; g.lineWidth = 4; g.lineCap = 'round'; const cx = e.x + w / 2, cy = e.y + 40;
+      g.beginPath(); g.moveTo(cx - 18, cy - 7); g.lineTo(cx + 18, cy - 7); g.lineTo(cx + 11, cy - 14); g.moveTo(cx + 18, cy + 7); g.lineTo(cx - 18, cy + 7); g.lineTo(cx - 11, cy + 14); g.stroke(); g.restore();
+    } else if (d.k === 'grav') {
+      const w = d.w * T, h = d.h * T; g.globalAlpha = 0.35; g.fillStyle = col[2]; g.fillRect(e.x, e.y, w, h); g.globalAlpha = 1;
+      g.strokeStyle = col[1]; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+      for (let k = 0; k < 4; k++) { const cx = e.x + w / 2, up = s.g > 0, y = e.y + 25 + k * 60 + (calm ? 0 : (up ? -1 : 1) * (now % 60) / 6); g.moveTo(cx - 8, y + (up ? 8 : 0)); g.lineTo(cx, y + (up ? 0 : 8)); g.lineTo(cx + 8, y + (up ? 8 : 0)); } g.stroke();
+    }
+  });
+  each((d, e, i) => {
+    if (d.k === 'door') door(d, e, s.keys < L.keys); else if (d.k === 'fdoor') door(d, e, s.keys < L.keys);
+    else if (d.k === 'portal') {
+      const cx = e.x + 15, cy = e.y; g.lineWidth = 5; const n = PCOL[d.id] || 0;
+      g.fillStyle = col[1]; g.beginPath(); g.ellipse(cx, cy, 14, 29, 0, 0, 7); g.fill();
+      g.strokeStyle = n === 0 ? col[2] : n === 1 ? '#7a4dff' : '#ffffff'; g.beginPath(); g.ellipse(cx, cy, 13, 28, 0, 0, 7); g.stroke();
+      g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy, 6, 16, calm ? 0 : now * 0.06, 0, 5); g.stroke();
+      if (!d.to) { g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(cx, cy, 3, 0, 7); g.fill(); }
+    } else if (d.k === 'key') {
+      const y = e.y + (calm ? 0 : Math.sin(now * 0.07) * 3); g.strokeStyle = col[1]; g.lineCap = 'round';
+      for (const [c, w] of [[col[1], 8], [col[2], 4]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(e.x + 9, y + 15, 5, 0, 7); g.moveTo(e.x + 14, y + 15); g.lineTo(e.x + 27, y + 15); g.lineTo(e.x + 27, y + 21); g.moveTo(e.x + 21, y + 15); g.lineTo(e.x + 21, y + 20); g.stroke(); }
+    } else if (d.k === 'spring') {
+      g.strokeStyle = col[1]; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); g.moveTo(e.x + 6, e.y + 30); for (let k = 0; k < 4; k++) g.lineTo(e.x + (k % 2 ? 7 : 23), e.y + 27 - k * 3); g.stroke();
+      g.fillStyle = col[2]; g.lineWidth = 2; g.beginPath(); g.roundRect(e.x + 1, e.y + 12, 28, 7, 3); g.fill(); g.stroke();
+      if (d.px) { const cx = e.x + 15, q = Math.sign(d.px); g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 6 * q, e.y + 4); g.lineTo(cx + 6 * q, e.y - 4); g.lineTo(cx - 1 * q, e.y - 5); g.moveTo(cx + 6 * q, e.y - 4); g.lineTo(cx + 4 * q, e.y + 3); g.stroke(); }
+    }
+  });
+  each((d, e) => {
+    if (d.tg) return; if (d.k === 'spike') spikes(d, e);
+    else if (d.k === 'saw') {
+      g.save(); g.translate(e.x, e.y); g.rotate(now * 0.2); g.fillStyle = col[2]; g.strokeStyle = col[1]; g.lineWidth = 2; g.beginPath();
+      for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12, r = k % 2 ? d.rad - 5 : d.rad + 1; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      g.closePath(); g.fill(); g.stroke(); g.fillStyle = col[1]; g.beginPath(); g.arc(0, 0, 5, 0, 7); g.fill(); g.restore();
+    }
+  });
+  for (const h of helmets) { g.globalAlpha = h.rest ? 0.55 : 1; helmet(h.x, h.y, h.a, h.g); g.globalAlpha = 1; }
+
+  // la masse : fixe et mobile dans le même poché
+  g.fillStyle = hatch;
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) if (L.grid[j * COLS + i]) { let n = 1; while (i + n < COLS && L.grid[j * COLS + i + n]) n++; g.fillRect(i * T, j * T, n * T, T); i += n - 1; }
+  // éléments « un saut sur deux » : pleins ou en pointillés
+  if (L.toggles) L.ents.forEach((d, i) => {
+    if (!d.tg) return; const e = s.e[i];
+    if (d.k === 'spike') { g.globalAlpha = e.on ? 1 : 0.22; spikes(d, e); g.globalAlpha = 1; return; }
+    const w = d.w * T, h = d.h * T; g.lineWidth = 3; g.strokeStyle = col[1];
+    if (e.on) { g.fillStyle = col[2]; g.fillRect(e.x, e.y, w, h); g.strokeRect(e.x + 1.5, e.y + 1.5, w - 3, h - 3); g.fillStyle = col[1]; for (const [a, b] of [[7, 7], [w - 7, 7], [7, h - 7], [w - 7, h - 7]]) { g.beginPath(); g.arc(e.x + a, e.y + b, 2.2, 0, 7); g.fill(); } }
+    else { g.setLineDash([7, 7]); g.globalAlpha = 0.55; g.strokeRect(e.x + 1.5, e.y + 1.5, w - 3, h - 3); g.setLineDash([]); g.globalAlpha = 1; }
+  });
+  g.fillStyle = hatch;
+  each((d, e) => {
+    if (d.tg || (d.k !== 'block' && d.k !== 'fake')) return;
+    const w = d.w * T, h = d.h * T;
+    if (d.gate) { g.fillStyle = col[2]; g.fillRect(e.x + 3, e.y, w - 6, h); g.fillStyle = col[1]; for (let y = e.y + 8; y < e.y + h; y += 20) g.fillRect(e.x + 3, y, w - 6, 5); g.beginPath(); g.arc(e.x + w / 2, e.y + h / 2, 12, 0, 7); g.fill(); g.fillStyle = col[2]; g.font = '600 15px Rubik,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d.gate, e.x + w / 2, e.y + h / 2 + 1); g.fillStyle = hatch; }
+    else if (e.seen) { g.fillStyle = hatch; g.fillRect(e.x, e.y, w, h); }
+  });
+
+  each((d, e) => {
+    if (d.k !== 'belt') return;
+    const v = e.s >= 0 ? d.v2 : d.v, w = d.w * T, dir = Math.sign(v), sh = calm ? 0 : ((now * v) % 20 + 20) % 20;
+    g.save(); g.beginPath(); g.rect(e.x, e.y, w, 11); g.clip(); g.fillStyle = col[1]; g.fillRect(e.x, e.y, w, 11);
+    g.strokeStyle = col[2]; g.lineWidth = 3; g.lineCap = 'butt'; g.beginPath();
+    for (let x = -20; x < w + 20; x += 20) { const X = e.x + x + sh; if (dir) { g.moveTo(X - 4 * dir, e.y + 1); g.lineTo(X + 3 * dir, e.y + 5.5); g.lineTo(X - 4 * dir, e.y + 10); } else { g.moveTo(X, e.y + 3); g.lineTo(X, e.y + 8); } } g.stroke(); g.restore();
+  });
+  L.coins.forEach(([x, y], i) => {
+    if (s.c >> i & 1) return; const old = (save.co[idx] || 0) >> i & 1, r = calm ? 9 : 9 * Math.abs(Math.cos(now * 0.05 + i)) + 1.5;
+    g.globalAlpha = old ? 0.3 : 1; g.fillStyle = HATCOL; g.strokeStyle = col[1]; g.lineWidth = 2.5; g.beginPath(); g.ellipse(x, y, r, 10, 0, 0, 7); g.fill(); g.stroke();
+    if (r > 5) { g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 4); g.lineTo(x, y + 4); g.stroke(); } g.globalAlpha = 1;
+  });
+
+  for (const q of L.sh) { const p = s.h[s.h.length - 1 - q], r = s.h[s.h.length - 2 - q] || p; if (p) guy(p[0], p[1], s.g, p[0] < r[0] ? -1 : 1, p[0] !== r[0] ? now * 1.8 : 0, p[1] !== r[1], col[2], '#fff', false); }
+  for (const b of bits) { g.fillStyle = col[1]; g.fillRect(b.x, b.y, b.r, b.r); }
+  if (!s.dead) {
+    if (s.win) { g.save(); g.globalAlpha = Math.max(0, (after - 24) / 24); }
+    guy(s.x, s.y, s.g, s.face, Math.abs(s.vx) > 0.5 ? now * 1.8 : 0, !s.gr, s.inv ? col[2] : col[1], '#fff', true);
+    if (s.win) g.restore();
+  }
+  if (L.dark && !s.win) {
+    const cx = s.x + 9, cy = s.y + 12, gr = g.createRadialGradient(cx, cy, 40, cx, cy, 130);
+    gr.addColorStop(0, col[1] + '00'); gr.addColorStop(1, col[1]); g.fillStyle = gr; g.fillRect(-20, -20, W + 40, H + 40);
+  }
+  if (s.win && after < 20) { g.fillStyle = col[1]; g.globalAlpha = 1 - after / 20; g.fillRect(-20, -20, W + 40, H + 40); g.globalAlpha = 1; }
+}
+let last = 0, acc = 0;
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (!playing) { last = t; return; }
+  acc = Math.min(100, acc + t - last); last = t;
+  while (acc >= 1000 / 60) { tick(); acc -= 1000 / 60; }
+  draw();
+}
+
+// --- menu
+function drawMenu() {
+  $('floors').innerHTML = CHAPTERS.map((c, k) => `<section class="fl" style="--void:${c.c[0]};--mass:${c.c[1]};background:${c.c[0]};color:${c.c[1]}"><div><h2>${k + 1}. ${c.t}</h2><p>${c.d}</p></div><div class="rm">${c.l.map((l, n) => { const i = k * 10 + n, v = save.ok[i]; return `<button id="n${i}" data-i="${i}" class="${v === undefined ? '' : v < 0 ? 'sk' : 'ok'}" ${isOpen(i) ? '' : 'disabled'} title="${l[0].replace(/"/g, '&quot;')}" aria-label="Niveau ${k + 1}.${n + 1}, ${v === undefined ? 'à faire' : v < 0 ? 'passé' : 'réussi'}, ${bits2(save.co[i] || 0)} pièces sur 2">${n + 1}<i>${'<b></b>'.repeat(bits2(save.co[i] || 0))}</i></button>`; }).join('')}</div></section>`).join('');
+  const n = Object.values(save.ok).filter(v => v >= 0).length;
+  $('stat').textContent = n + ' salles sur ' + TOTAL + ' traversées. ' + earned() + ' pièces sur ' + TOTAL * 2 + ' ramassées. ' + save.dead + ' chutes au total.';
+  $('ga').textContent = 'Succès (' + save.ach.length + '/' + ACH.length + ')';
+  $('gs').textContent = 'Vestiaire (' + purse() + (purse() > 1 ? ' pièces)' : ' pièce)');
+  $('go').textContent = n || save.cur ? 'Reprendre au ' + (save.cur / 10 + 1 | 0) + '.' + (save.cur % 10 + 1) : 'Descendre';
+}
+const start = i => { wake(); load(i); show(true); };
+$('floors').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) start(+b.dataset.i); });
+$('go').addEventListener('click', () => start(save.cur));
+let sure = 0;
+$('rst').addEventListener('click', () => { if (Date.now() - sure < 4000) { save = { ok: {}, dead: 0, cur: 0, mute: save.mute, nomus: save.nomus, co: {}, own: ['ouvrier'], skin: 'ouvrier', st: {}, ach: [] }; store(); sure = 0; $('rst').textContent = 'Effacer ma progression'; drawMenu(); } else { sure = Date.now(); $('rst').textContent = 'Cliquer encore pour confirmer'; } });
+$('back').addEventListener('click', () => show(false)); $('eb').addEventListener('click', () => show(false));
+$('re').addEventListener('click', () => { if (L) reset(); $('re').blur(); });
+const mute = () => { $('snd').setAttribute('aria-pressed', !save.mute); $('mus').setAttribute('aria-pressed', !save.nomus); };
+$('mus').addEventListener('click', () => { save.nomus = !save.nomus; store(); mute(); wake(); vol(0.5); $('mus').blur(); });
+$('snd').addEventListener('click', () => { save.mute = !save.mute; store(); mute(); $('snd').blur(); }); mute();
+$('skip').addEventListener('click', () => { if (!L) return; if (save.ok[idx] === undefined) { save.ok[idx] = -1; save.st.skip = 1; save.st.run = 0; } store(); check(); nextLevel(); });
+
+// --- vestiaire
+function drawShop(msg) {
+  const old = col; col = ['#f6dc6b', '#3a1020', '#e8385d']; const m = purse();
+  $('sp').textContent = msg || (m + (m > 1 ? ' pièces' : ' pièce') + ' en poche. Il y en a deux cachées par niveau, à rapporter jusqu\'à la porte.');
+  $('rack').innerHTML = SKINS.map(k => { const own = save.own.includes(k.id), on = save.skin === k.id; return `<div><canvas width="200" height="200" aria-hidden="true"></canvas><h3>${k.n}</h3><button id="s-${k.id}" data-s="${k.id}" ${on ? 'aria-pressed="true"' : ''} class="${on ? 'on' : own ? '' : k.need || k.p > m ? 'no' : 'buy'}">${on ? 'Portée' : own ? 'Porter' : k.need ? GOLD_NEED + ' succès' : k.p + ' pièces'}</button></div>`; }).join('');
+  const st = s; s = null; [...$('rack').querySelectorAll('canvas')].forEach((c, i) => { g = c.getContext('2d'); g.setTransform(4.6, 0, 0, 4.6, 100, 176); look = SKINS[i]; guy(-9, -24, 1, 1, 0, false, col[1], '#fff', true); });
+  look = null; g = cg; s = st; col = old;
+}
+$('gs').addEventListener('click', () => { wake(); $('menu').hidden = true; $('shop').hidden = false; scrollTo(0, 0); drawShop(); });
+$('sb').addEventListener('click', () => show(false));
+$('rack').addEventListener('click', e => {
+  const b = e.target.closest('[data-s]'); if (!b) return; const k = SKINS.find(q => q.id === b.dataset.s); let msg = '';
+  if (!save.own.includes(k.id)) { if (k.need) { drawShop('Cette tenue ne s\'achète pas : il faut ' + GOLD_NEED + ' succès. Vous en avez ' + save.ach.length + '.'); $('s-' + k.id).focus(); return; } if (k.p > purse()) { const r = k.p - purse(); drawShop('Il manque ' + r + (r > 1 ? ' pièces' : ' pièce') + ' pour cette tenue.'); $('s-' + k.id).focus(); return; } save.own.push(k.id); SND.cle(); msg = 'Tenue achetée : ' + k.n + '. Ni reprise ni échangée.'; }
+  save.skin = k.id; store(); check(); drawShop(msg); $('s-' + k.id).focus();
+});
+
+// --- page des succès
+function drawSucc() {
+  const q = facts(), n = save.ach.length;
+  $('ap').textContent = n + ' succès sur ' + ACH.length + '. ' + (save.own.includes('or') ? 'Le casque d\'or vous attend au vestiaire.' : 'Encore ' + (GOLD_NEED - n) + ' pour débloquer une tenue secrète.');
+  $('ab').style.width = n / ACH.length * 100 + '%';
+  $('wall').innerHTML = ACH.map(k => { const ok = save.ach.includes(k.id), v = Math.min(k.n, k.v(q)); return `<li class="${ok ? 'ok' : ''}">${icon(k.f)}<div><h3>${k.t}</h3><p>${k.d}</p>${k.n > 1 && !ok ? `<div class="pg"><i style="width:${v / k.n * 100}%"></i></div>` : ''}</div><span>${ok ? 'Obtenu' : k.n > 1 ? v + '/' + k.n : 'À faire'}<b>+${k.r}</b></span></li>`; }).join('');
+}
+$('ga').addEventListener('click', () => { wake(); $('menu').hidden = true; $('succ').hidden = false; scrollTo(0, 0); drawSucc(); });
+$('ax').addEventListener('click', () => show(false));
+
+// --- commandes
+const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'j', KeyW: 'j', Space: 'j' };
+addEventListener('keydown', e => {
+  if (!playing) { if (e.key === 'Escape' && $('menu').hidden) show(false); return; }
+  const k = KEY[e.code];
+  if (k && L) { e.preventDefault(); if (document.activeElement !== document.body) document.activeElement.blur(); inp[k] = true; wake(); }
+  else if (e.repeat) return;
+  else if (e.key === 'r' || e.key === 'R') { if (L) reset(); } else if (e.key === 'Escape') show(false);
+});
+addEventListener('keyup', e => { const k = KEY[e.code]; if (k) { inp[k] = false; if (playing && L) e.preventDefault(); } });
+addEventListener('blur', () => Object.assign(inp, { l: false, r: false, j: false }));
+for (const [id, k] of [['bl', 'l'], ['br', 'r'], ['bj', 'j']]) {
+  const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); wake(); inp[k] = true; });
+  for (const x of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(x, () => { inp[k] = false; });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+const ro = new ResizeObserver(fit); ro.observe($('box'));
+window.claude?.hot?.snapshot?.(() => ({ i: playing && L ? idx : -1 }));
+const boot = d => { check(true); drawMenu(); if (d && d.i >= 0) start(d.i); requestAnimationFrame(frame); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+
+</script>
+</body>
+</html>
